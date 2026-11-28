@@ -1,0 +1,103 @@
+{
+  "topic": "System Design #24",
+  "title": "Sagas: Consistent Transactions for Microservices",
+  "intro": "In distributed systems, especially microservices, ensuring data consistency across multiple services for a single operation is tricky. Traditional distributed transactions are often too complex and create coupling. Enter Sagas: a powerful pattern to achieve eventual consistency across loosely coupled services.",
+  "slides": [
+    {
+      "heading": "What are Sagas?",
+      "subtitle": "A pattern for distributed consistency.",
+      "explain": "In microservice architectures, a single business operation often spans multiple services. Traditional distributed transactions (2PC) are complex and block resources. Sagas offer an alternative to maintain data consistency across services without a central transaction coordinator.",
+      "points": [
+        "Alternative to 2PC for microservices.",
+        "Sequence of local transactions.",
+        "Ensures consistency across services."
+      ],
+      "examples": [
+        "Order fulfillment",
+        "User registration"
+      ]
+    },
+    {
+      "heading": "Choreography Saga",
+      "subtitle": "Services react to events, no central coordinator.",
+      "explain": "In a choreography saga, each service performs its local transaction and publishes an event. Other services listen to these events and trigger their own local transactions. This decentralized approach keeps services decoupled but can become complex to manage as the system grows.",
+      "points": [
+        "Decentralized, event-driven.",
+        "Services publish/subscribe to events.",
+        "Less coupling, harder to track flow."
+      ],
+      "flow": [
+        "Order Svc",
+        "Order Created",
+        "Payment Svc",
+        "Payment Done"
+      ],
+      "examples": [
+        "Simple workflows",
+        "Event sourcing"
+      ]
+    },
+    {
+      "heading": "Orchestration Saga",
+      "subtitle": "A dedicated service manages the transaction flow.",
+      "explain": "An orchestrator service takes charge of the saga's execution. It tells each participant service which local transaction to perform. This centralizes the logic for the entire business process, making it easier to monitor and manage complex workflows. The orchestrator handles compensation if a step fails.",
+      "points": [
+        "Centralized control with an orchestrator.",
+        "Orchestrator sends commands, processes replies.",
+        "Easier to manage complex flows."
+      ],
+      "flow": [
+        "Client",
+        "Orchestrator",
+        "Service A",
+        "Service B"
+      ],
+      "examples": [
+        "Complex order flows",
+        "Loan applications"
+      ]
+    },
+    {
+      "heading": "Compensation",
+      "subtitle": "How Sagas handle failures and rollbacks.",
+      "explain": "Sagas don't 'rollback' like traditional transactions. Instead, if a step in the saga fails, preceding successful transactions are undone by executing specific 'compensation transactions.' Each service must provide a compensation transaction to reverse its local changes. This ensures data consistency by bringing the system back to a valid state.",
+      "points": [
+        "Undo previous successful steps.",
+        "Each service needs a compensation logic.",
+        "Ensures eventual consistency on failure."
+      ],
+      "examples": [
+        "Refund payment",
+        "Cancel order"
+      ]
+    },
+    {
+      "heading": "When to Use Sagas?",
+      "subtitle": "Benefits and trade-offs of the pattern.",
+      "explain": "Sagas are ideal when you need to maintain consistency across multiple services without using a complex, blocking distributed transaction protocol. They improve scalability and resilience in microservice architectures. However, they add complexity in handling failures (compensation logic) and debugging, requiring careful design.",
+      "points": [
+        "Distributed consistency in microservices.",
+        "Avoids 2PC overhead and blocking.",
+        "Increases complexity for error handling."
+      ],
+      "examples": [
+        "E-commerce checkouts",
+        "Booking systems"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Your e-commerce platform has separate services for Orders, Payments, and Inventory. A customer places an order for a product.",
+    "problem": "You process payment successfully, but the Inventory service fails to update due to an external error. Without a saga, the customer is charged, but the item isn't reserved or shipped.",
+    "fix": "Implement an Orchestration Saga. An OrderOrchestrator coordinates: 1. Create Order (pending), 2. Process Payment, 3. Update Inventory. If Inventory fails, the orchestrator triggers compensation: Refund Payment and Cancel Pending Order, ensuring consistency.",
+    "takeaway": "Sagas enable consistent, non-blocking transactions across distributed services."
+  },
+  "cta": "What challenges have you faced maintaining consistency across multiple services?",
+  "tags": [
+    "systemdesign",
+    "microservices",
+    "distributedtransactions"
+  ],
+  "series": "System Design",
+  "part": 24
+}

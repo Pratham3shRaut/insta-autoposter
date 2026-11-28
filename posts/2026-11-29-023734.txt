@@ -1,0 +1,21 @@
+Sagas: Consistent Transactions for Microservices
+📚 Part 24 of our System Design series
+
+In distributed systems, especially microservices, ensuring data consistency across multiple services for a single operation is tricky. Traditional distributed transactions are often too complex and create coupling. Enter Sagas: a powerful pattern to achieve eventual consistency across loosely coupled services.
+
+In this post, you'll learn:
+✅ What are Sagas?
+✅ Choreography Saga
+✅ Orchestration Saga
+✅ Compensation
+✅ When to Use Sagas?
+✅ A real-world scenario
+
+What challenges have you faced maintaining consistency across multiple services?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 25.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #microservices #distributedtransactions #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
