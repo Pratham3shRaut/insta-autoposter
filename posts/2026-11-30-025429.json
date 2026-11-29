@@ -1,0 +1,116 @@
+{
+  "topic": "System Design #25",
+  "title": "Service Mesh Explained Simply",
+  "intro": "As microservice architectures grow, managing communication, reliability, and security becomes incredibly complex. A Service Mesh provides a dedicated infrastructure layer to handle these challenges without changing your application code.",
+  "slides": [
+    {
+      "heading": "Microservice Woes",
+      "subtitle": "Managing many services is hard",
+      "explain": "As your application splits into dozens or hundreds of microservices, handling cross-cutting concerns like traffic routing, security, and observability in each service's code becomes a nightmare. It leads to duplicated effort and inconsistencies across your system.",
+      "points": [
+        "Complex service-to-service communication",
+        "Security, observability, reliability repeated",
+        "Increases developer overhead"
+      ],
+      "examples": [
+        "Netflix",
+        "Uber",
+        "LinkedIn"
+      ]
+    },
+    {
+      "heading": "What's a Service Mesh?",
+      "subtitle": "A dedicated network layer",
+      "explain": "It's an infrastructure layer that handles service-to-service communication within a microservices application. It abstracts away network concerns from your application code, managing them centrally. This layer typically uses lightweight \"sidecar\" proxies.",
+      "points": [
+        "Handles inter-service communication",
+        "Abstracts network logic from app code",
+        "Uses sidecar proxies"
+      ],
+      "flow": [
+        "Service A",
+        "Sidecar A",
+        "Sidecar B",
+        "Service B"
+      ],
+      "examples": []
+    },
+    {
+      "heading": "Sidecar Proxy",
+      "subtitle": "Your service's network buddy",
+      "explain": "In a service mesh, each instance of your service gets a \"sidecar\" proxy deployed alongside it, often in the same pod in Kubernetes. All incoming and outgoing network traffic for your service goes through this sidecar proxy, transparently to your application.",
+      "points": [
+        "Proxy deployed with each service instance",
+        "Intercepts all network traffic",
+        "Transparent to application code"
+      ],
+      "flow": [
+        "Service App",
+        "Sidecar Proxy",
+        "Network"
+      ],
+      "examples": [
+        "Envoy Proxy",
+        "Linkerd",
+        "Istio"
+      ]
+    },
+    {
+      "heading": "Traffic Management",
+      "subtitle": "Control how requests flow",
+      "explain": "Service meshes provide powerful traffic management. You can configure precise routing rules, manage load balancing, perform retries, implement circuit breakers, and conduct advanced deployments like A/B testing or canary rollouts. All this happens without changing your application code.",
+      "points": [
+        "Advanced routing rules",
+        "Load balancing & retries",
+        "Circuit breaking, A/B testing"
+      ],
+      "examples": [
+        "Canary deployments",
+        "Blue-Green"
+      ]
+    },
+    {
+      "heading": "Observe & Secure",
+      "subtitle": "See and secure your network",
+      "explain": "The sidecar proxies collect rich metrics, logs, and traces for every request, providing deep insights into service behavior. They also enforce security policies, like mutual TLS (mTLS) for encrypted and authenticated communication between services, and fine-grained access control.",
+      "points": [
+        "Automated metrics, logs, traces",
+        "Mutual TLS (mTLS) for security",
+        "Fine-grained access control"
+      ],
+      "examples": [
+        "Prometheus",
+        "Grafana",
+        "Jaeger"
+      ]
+    },
+    {
+      "heading": "When to Use It",
+      "subtitle": "When microservices get complex",
+      "explain": "A service mesh adds complexity, so it's not for every project. It truly shines when you have dozens+ of microservices, complex communication patterns, strict security requirements, or need sophisticated traffic management and deep observability across your distributed system.",
+      "points": [
+        "Dozens of microservices",
+        "Complex communication patterns",
+        "Strict security requirements"
+      ],
+      "examples": [
+        "Large enterprise systems",
+        "SaaS"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Your e-commerce microservices (Product, Order, User) frequently communicate. You're deploying a new version of the Product service.",
+    "problem": "Without a service mesh, you'd have to manage rolling updates carefully or risk outages. Custom code in each service for retries, timeouts, or security is inconsistent.",
+    "fix": "With a service mesh, you configure a canary deployment for the new Product service version. The mesh automatically routes 5% of traffic, monitors its health, and gradually increases traffic if stable.",
+    "takeaway": "A Service Mesh simplifies microservice management, reliability, and security."
+  },
+  "cta": "What challenges have you faced managing microservices, and do you think a service mesh could help?",
+  "tags": [
+    "systemdesign",
+    "microservices",
+    "servicemesh"
+  ],
+  "series": "System Design",
+  "part": 25
+}
