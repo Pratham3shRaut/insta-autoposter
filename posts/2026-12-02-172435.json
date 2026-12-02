@@ -1,0 +1,77 @@
+{
+  "topic": "System Design #26",
+  "title": "Data Partitioning Strategies",
+  "intro": "When a single database table grows too large to fit on one machine, you need to split the data. Here is how data partitioning works in distributed systems.",
+  "slides": [
+    {
+      "heading": "What Is Partitioning?",
+      "subtitle": "Splitting large databases into smaller pieces",
+      "explain": "Data partitioning divides a massive database into smaller, independent chunks called partitions or shards. Each partition lives on a separate storage node to spread the read and write load.",
+      "points": [
+        "Reduces index sizes and query times",
+        "Spreads storage across multiple disks",
+        "Prevents single database bottlenecks"
+      ],
+      "examples": [
+        "Splitting user tables by region",
+        "Dividing logs by creation date"
+      ]
+    },
+    {
+      "heading": "Horizontal Partitioning",
+      "subtitle": "Dividing rows across multiple tables",
+      "explain": "Horizontal partitioning, often called range or list partitioning, splits a table by rows. For instance, rows where user ID is 1-1000 go to node A, and 1001-2000 go to node B.",
+      "points": [
+        "Keeps table schema identical everywhere",
+        "Great for time-series or regional data",
+        "Can cause uneven load if ranges skew"
+      ],
+      "examples": [
+        "Users East vs Users West",
+        "January logs vs February logs"
+      ]
+    },
+    {
+      "heading": "Vertical Partitioning",
+      "subtitle": "Splitting columns into separate tables",
+      "explain": "Vertical partitioning divides a table by columns rather than rows. Frequently accessed columns stay on fast storage, while large blobs or rarely used fields move to cheaper storage.",
+      "points": [
+        "Reduces row size for faster scans",
+        "Isolates heavy text or binary data",
+        "Requires joins to fetch full records"
+      ],
+      "examples": [
+        "Profile info vs Bio and Avatar blobs",
+        "Core account vs Audit history"
+      ]
+    },
+    {
+      "heading": "Hash Partitioning",
+      "subtitle": "Using algorithms to distribute rows evenly",
+      "explain": "Hash partitioning passes a column value, like a user ID, through a hash function to determine which node stores the data. This guarantees an even spread and avoids hot spots.",
+      "points": [
+        "Randomizes data placement evenly",
+        "Prevents single node overload",
+        "Makes range queries very expensive"
+      ],
+      "examples": [
+        "MD5 hash of user email",
+        "Consistent hashing rings"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our main user database table hit 500 million rows, causing disk I/O to max out and database queries to time out.",
+    "problem": "Scaling up the database server hardware reached its financial and physical limits, and queries kept getting slower.",
+    "fix": "We applied hash partitioning on the user ID column, spreading the rows evenly across four separate database instances.",
+    "takeaway": "Partition data early to maintain fast query performance at scale."
+  },
+  "cta": "What partition strategy do you use for high-traffic tables?",
+  "tags": [
+    "systemdesign",
+    "databases",
+    "backend"
+  ],
+  "series": "System Design",
+  "part": 26
+}

@@ -1,0 +1,20 @@
+Data Partitioning Strategies
+📚 Part 26 of our System Design series
+
+When a single database table grows too large to fit on one machine, you need to split the data. Here is how data partitioning works in distributed systems.
+
+In this post, you'll learn:
+✅ What Is Partitioning?
+✅ Horizontal Partitioning
+✅ Vertical Partitioning
+✅ Hash Partitioning
+✅ A real-world scenario
+
+What partition strategy do you use for high-traffic tables?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 27.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #databases #backend #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
