@@ -1,6 +1,6 @@
 {
   "next_index": 17,
-  "last_published_date": "2026-12-02",
+  "last_published_date": "2026-12-03",
   "history": [
     {
       "date": "2026-10-14",
@@ -468,6 +468,14 @@
       "kind": "carousel",
       "series": "System Design",
       "part": 26
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Bulkheads Explained Simply",
+      "media_id": "18151212754605904",
+      "kind": "carousel",
+      "series": "System Design",
+      "part": 27
     }
   ]
 }
