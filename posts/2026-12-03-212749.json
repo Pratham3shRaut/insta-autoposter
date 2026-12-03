@@ -1,0 +1,107 @@
+{
+  "topic": "System Design #27",
+  "title": "Bulkheads Explained Simply",
+  "intro": "Learn how the bulkhead pattern isolates system failures to prevent a single crashing service from taking down your entire application.",
+  "slides": [
+    {
+      "heading": "The Ship Analogy",
+      "subtitle": "How physical walls prevent ships from sinking",
+      "explain": "A ship is divided into watertight compartments called bulkheads. If one compartment takes on water, the doors seal it off, keeping the rest of the ship afloat.",
+      "points": [
+        "Prevents total flooding",
+        "Contains damage locally",
+        "Keeps the vessel stable"
+      ],
+      "flow": [
+        "Hull Breach",
+        "Water Entry",
+        "Bulkhead Seal",
+        "Ship Safe"
+      ],
+      "examples": [
+        "Titanic hull design",
+        "Submarine compartments"
+      ]
+    },
+    {
+      "heading": "Software Bulkheads",
+      "subtitle": "Isolating resources in applications",
+      "explain": "In system design, a bulkhead restricts critical resources like threads, connections, or memory to specific services. This stops a failure in one area from starving others.",
+      "points": [
+        "Dedicated thread pools",
+        "Isolated connection limits",
+        "Resource budgeting"
+      ],
+      "flow": [
+        "Incoming Req",
+        "Service A Pool",
+        "Service B Pool"
+      ],
+      "examples": [
+        "Thread pool isolation",
+        "Database connection limits"
+      ]
+    },
+    {
+      "heading": "Thread Pool Isolation",
+      "subtitle": "Giving every service its own workers",
+      "explain": "Instead of sharing one global thread pool, services get their own fixed number of threads. If a slow third-party API exhausts its pool, other features keep running normally.",
+      "points": [
+        "Dedicated worker threads",
+        "Prevents resource theft",
+        "Fast failure feedback"
+      ],
+      "examples": [
+        "Hystrix thread pools",
+        "Resilience4j bulkhead"
+      ]
+    },
+    {
+      "heading": "Connection Pools",
+      "subtitle": "Dividing database access cleanly",
+      "explain": "When multiple microservices talk to the same database, give each service a strict limit on connections. A runaway query in the billing service will never starve the auth service.",
+      "points": [
+        "Strict connection caps",
+        "Independent queue limits",
+        "Protected database tier"
+      ],
+      "flow": [
+        "Auth (5 conns)",
+        "Billing (5 conns)",
+        "Database"
+      ],
+      "examples": [
+        "HikariCP pool limits",
+        "PgBouncer partitions"
+      ]
+    },
+    {
+      "heading": "Bulkhead vs Rate Limit",
+      "subtitle": "Knowing the difference in isolation",
+      "explain": "Rate limiters reject traffic based on request volume at the front door. Bulkheads protect internal resources once traffic is already inside your system.",
+      "points": [
+        "Rate limit protects entry",
+        "Bulkhead protects internal pools",
+        "They work best together"
+      ],
+      "examples": [
+        "API Gateway limiting",
+        "Internal thread limits"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our product recommendation service suddenly froze due to a slow query, consuming all available server threads.",
+    "problem": "Because threads were shared globally, the checkout and login services also froze, bringing down the whole site.",
+    "fix": "We implemented bulkhead isolation using separate thread pools for recommendations and checkout so failures stay contained.",
+    "takeaway": "Isolate your system resources so one failure cannot cascade."
+  },
+  "cta": "Have you ever had a minor service bug take down your entire app?",
+  "tags": [
+    "systemdesign",
+    "architecture",
+    "backend"
+  ],
+  "series": "System Design",
+  "part": 27
+}
