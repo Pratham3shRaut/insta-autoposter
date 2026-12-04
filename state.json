@@ -1,6 +1,6 @@
 {
   "next_index": 17,
-  "last_published_date": "2026-12-03",
+  "last_published_date": "2026-12-05",
   "history": [
     {
       "date": "2026-10-14",
@@ -476,6 +476,14 @@
       "kind": "carousel",
       "series": "System Design",
       "part": 27
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Poison Pill Pattern",
+      "media_id": "17916521724490923",
+      "kind": "carousel",
+      "series": "System Design",
+      "part": 28
     }
   ]
 }
