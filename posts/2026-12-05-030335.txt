@@ -1,0 +1,20 @@
+Poison Pill Pattern
+📚 Part 28 of our System Design series
+
+Learn how to handle malformed messages in your event-driven systems without crashing your message queue consumers.
+
+In this post, you'll learn:
+✅ The Poison Pill
+✅ Dead Letter Queues
+✅ Retry Limits
+✅ Inspection & Fix
+✅ A real-world scenario
+
+Have you ever had a single bad message take down your entire message queue?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 29.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #backend #architecture #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

@@ -1,0 +1,84 @@
+{
+  "topic": "System Design #28",
+  "title": "Poison Pill Pattern",
+  "intro": "Learn how to handle malformed messages in your event-driven systems without crashing your message queue consumers.",
+  "slides": [
+    {
+      "heading": "The Poison Pill",
+      "subtitle": "A message that repeatedly crashes your consumer",
+      "explain": "A poison pill is a message with invalid data or a malformed payload. When a worker reads it, the code throws an unexpected exception and fails.",
+      "points": [
+        "Causes infinite processing loops",
+        "Blocks downstream message flow",
+        "Triggers continuous service crashes"
+      ],
+      "examples": [
+        "Malformed JSON payload",
+        "Missing required field",
+        "Schema version mismatch"
+      ]
+    },
+    {
+      "heading": "Dead Letter Queues",
+      "subtitle": "Isolate bad messages safely",
+      "explain": "A dead letter queue (DLQ) acts as a quarantine zone. When a message fails processing a set number of times, the system routes it to the DLQ instead of retrying forever.",
+      "points": [
+        "Prevents queue blockage",
+        "Preserves data for debugging",
+        "Keeps main consumers healthy"
+      ],
+      "flow": [
+        "Main Queue",
+        "Worker",
+        "Retry Exceeded",
+        "Dead Letter Queue"
+      ],
+      "examples": [
+        "AWS SQS Dead Letter Queue",
+        "RabbitMQ DLX"
+      ]
+    },
+    {
+      "heading": "Retry Limits",
+      "subtitle": "Stop endless processing attempts",
+      "explain": "Without a retry limit, a poison pill consumes all worker resources. Setting a maximum retry threshold ensures the system gives up and triggers quarantine actions.",
+      "points": [
+        "Protects worker CPU and RAM",
+        "Triggers DLQ routing",
+        "Enables automated recovery"
+      ],
+      "examples": [
+        "Max 3 retry attempts",
+        "Exponential backoff"
+      ]
+    },
+    {
+      "heading": "Inspection & Fix",
+      "subtitle": "Debug and patch the root cause",
+      "explain": "Messages in the DLQ give you time to investigate the failure. Once you fix the bug in your consumer code, you can reprocess the quarantined messages safely.",
+      "points": [
+        "Analyze failure logs",
+        "Deploy code patches",
+        "Replay messages to main queue"
+      ],
+      "examples": [
+        "Fix null reference bug",
+        "Update JSON schema parser"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "A corrupt order payload kept crashing our payment worker service in an infinite loop.",
+    "problem": "The message was re-queued instantly, crashing the worker again and halting all valid payments.",
+    "fix": "We added a retry limit and configured a Dead Letter Queue to route bad payloads away from production.",
+    "takeaway": "Always isolate bad messages to protect your worker pool."
+  },
+  "cta": "Have you ever had a single bad message take down your entire message queue?",
+  "tags": [
+    "systemdesign",
+    "backend",
+    "architecture"
+  ],
+  "series": "System Design",
+  "part": 28
+}
