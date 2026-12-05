@@ -1,0 +1,20 @@
+Shadow Deployment: Test in Prod Safely
+📚 Part 29 of our System Design series
+
+Want to test new software with live production traffic without risking user experience? Discover how shadow deployments let you copy requests in real time.
+
+In this post, you'll learn:
+✅ What is Shadowing?
+✅ Why Use It?
+✅ Key Trade-offs
+✅ How to Implement
+✅ A real-world scenario
+
+Have you ever deployed code that broke only in production?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 30.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #devops #backend #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

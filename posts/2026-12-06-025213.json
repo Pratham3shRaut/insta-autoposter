@@ -1,0 +1,83 @@
+{
+  "topic": "System Design #29",
+  "title": "Shadow Deployment: Test in Prod Safely",
+  "intro": "Want to test new software with live production traffic without risking user experience? Discover how shadow deployments let you copy requests in real time.",
+  "slides": [
+    {
+      "heading": "What is Shadowing?",
+      "subtitle": "Duplicate production traffic to a new service version.",
+      "explain": "A shadow deployment copies incoming requests and sends them to both your stable production service and a new candidate service simultaneously. The user only gets a response from the stable version, while the shadow version runs silently in the background.",
+      "points": [
+        "Copies incoming user requests",
+        "Sends parallel requests to new code",
+        "Ignores output from shadow service"
+      ],
+      "flow": [
+        "User Request",
+        "API Gateway",
+        "Production",
+        "Shadow Copy"
+      ],
+      "examples": [
+        "Testing a new billing API",
+        "Evaluating a search engine"
+      ]
+    },
+    {
+      "heading": "Why Use It?",
+      "subtitle": "Real-world traffic without real-world risk.",
+      "explain": "Staging environments rarely match the exact volume, variety, and edge cases of production. Shadowing exposes your new code to real user behavior and data patterns, revealing hidden performance bottlenecks and bugs before official release.",
+      "points": [
+        "Catches real-world edge cases",
+        "Measures latency under load",
+        "Zero impact on actual users"
+      ],
+      "examples": [
+        "High-throughput e-commerce",
+        "Financial transaction parsing"
+      ]
+    },
+    {
+      "heading": "Key Trade-offs",
+      "subtitle": "Double the resource cost, watch out for writes.",
+      "explain": "Running every request twice doubles your compute resource costs for that service. Furthermore, you must ensure shadow services never perform mutating actions like writing to databases, or you will duplicate real user data and trigger side effects.",
+      "points": [
+        "Doubles compute resource usage",
+        "Must mock or isolate database writes",
+        "Adds network proxy complexity"
+      ],
+      "examples": [
+        "Read-only query processing",
+        "Machine learning model inference"
+      ]
+    },
+    {
+      "heading": "How to Implement",
+      "subtitle": "Use reverse proxies and service meshes.",
+      "explain": "Modern service meshes and advanced API gateways handle traffic shadowing natively. Tools like Envoy or NGINX can duplicate HTTP requests asynchronously, forwarding a copy to your shadow cluster while returning the primary response immediately.",
+      "points": [
+        "Configure Envoy or NGINX proxy",
+        "Enable asynchronous request mirroring",
+        "Monitor shadow error rates separately"
+      ],
+      "examples": [
+        "Envoy mirror_percent",
+        "Kubernetes service mesh"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our team launched a rewritten recommendation engine that passed all staging tests, but it crashed instantly under live production traffic spikes.",
+    "problem": "Staging data lacked the weird edge cases and massive scale of our real users, hiding memory leaks until release day.",
+    "fix": "We implemented shadow deployments to mirror live traffic to the new engine for a week, letting us fix memory leaks safely with zero user impact.",
+    "takeaway": "Test your code against real production traffic before releasing it."
+  },
+  "cta": "Have you ever deployed code that broke only in production?",
+  "tags": [
+    "systemdesign",
+    "devops",
+    "backend"
+  ],
+  "series": "System Design",
+  "part": 29
+}
