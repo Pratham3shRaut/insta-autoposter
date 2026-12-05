@@ -1,6 +1,6 @@
 {
   "next_index": 17,
-  "last_published_date": "2026-12-05",
+  "last_published_date": "2026-12-06",
   "history": [
     {
       "date": "2026-10-14",
@@ -484,6 +484,14 @@
       "kind": "carousel",
       "series": "System Design",
       "part": 28
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Shadow Deployment: Test in Prod Safely",
+      "media_id": "18172513456471442",
+      "kind": "carousel",
+      "series": "System Design",
+      "part": 29
     }
   ]
 }
