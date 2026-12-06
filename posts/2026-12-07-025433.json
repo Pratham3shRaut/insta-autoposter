@@ -1,0 +1,96 @@
+{
+  "topic": "System Design #30",
+  "title": "Strangler Fig Pattern",
+  "intro": "Learn how to safely migrate monolithic applications to microservices without risking complete system downtime.",
+  "slides": [
+    {
+      "heading": "The Monolith Trap",
+      "subtitle": "Rewriting legacy systems from scratch usually fails.",
+      "explain": "Old monoliths grow complex and hard to maintain. A complete rewrite takes too long, misses business updates, and often introduces bugs.",
+      "points": [
+        "High coupling slows down new features",
+        "Full rewrites carry massive business risk",
+        "Tribal knowledge is hard to replace"
+      ],
+      "examples": [
+        "Legacy Java Monolith",
+        "Spaghetti Codebase"
+      ]
+    },
+    {
+      "heading": "What Is It?",
+      "subtitle": "Gradually replacing a monolith piece by piece.",
+      "explain": "Named after vines that grow around a tree, this pattern lets you build a new microservice alongside the old monolith and route traffic slice by slice.",
+      "points": [
+        "Incremental replacement over time",
+        "Old and new systems run together",
+        "Zero downtime for end users"
+      ],
+      "examples": [
+        "Vines on a tree",
+        "Incremental migration"
+      ]
+    },
+    {
+      "heading": "The Interceptor",
+      "subtitle": "Using a router to safely split incoming traffic.",
+      "explain": "Place a reverse proxy or API gateway in front of both applications. It intercepts requests and routes specific paths to the new microservice.",
+      "points": [
+        "Gateway routes specific URLs",
+        "Monolith handles remaining paths",
+        "Seamless switchover for clients"
+      ],
+      "flow": [
+        "Client Request",
+        "API Gateway",
+        "New or Old Service"
+      ],
+      "examples": [
+        "Nginx Proxy",
+        "API Gateway"
+      ]
+    },
+    {
+      "heading": "Slice by Slice",
+      "subtitle": "Migrating one business domain at a time.",
+      "explain": "Pick a single isolated feature, like user authentication or checkout, and rewrite it as a microservice. Once stable, move on to the next feature.",
+      "points": [
+        "Start with low-risk features",
+        "Validate new service performance",
+        "Decommission monolith parts safely"
+      ],
+      "examples": [
+        "Extract Auth Service",
+        "Extract Checkout"
+      ]
+    },
+    {
+      "heading": "The Final Cut",
+      "subtitle": "Turning off the legacy system once empty.",
+      "explain": "As you extract more slices, the monolith shrinks. Eventually, only hollowed-out code remains, allowing you to safely shut down the old server.",
+      "points": [
+        "Monolith eventually becomes obsolete",
+        "Risk is minimized at every step",
+        "Complete modern architecture achieved"
+      ],
+      "examples": [
+        "Decommission Server",
+        "Clean Architecture"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our team tried to rewrite our 10-year-old billing monolith in 6 months and missed every deadline while bugs piled up.",
+    "problem": "A big bang rewrite meant zero new features for months, frustrating users and risking total project failure.",
+    "fix": "We used an API gateway to route only the billing paths to a new microservice, keeping the rest of the monolith running.",
+    "takeaway": "Migrate systems incrementally using the Strangler Fig pattern."
+  },
+  "cta": "Have you ever tried to refactor a massive legacy monolith?",
+  "tags": [
+    "systemdesign",
+    "architecture",
+    "backend"
+  ],
+  "series": "System Design",
+  "part": 30
+}

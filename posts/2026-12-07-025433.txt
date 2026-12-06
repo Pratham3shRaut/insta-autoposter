@@ -1,0 +1,21 @@
+Strangler Fig Pattern
+📚 Part 30 of our System Design series
+
+Learn how to safely migrate monolithic applications to microservices without risking complete system downtime.
+
+In this post, you'll learn:
+✅ The Monolith Trap
+✅ What Is It?
+✅ The Interceptor
+✅ Slice by Slice
+✅ The Final Cut
+✅ A real-world scenario
+
+Have you ever tried to refactor a massive legacy monolith?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 31.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #architecture #backend #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
