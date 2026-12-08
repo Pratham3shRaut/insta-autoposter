@@ -1,0 +1,20 @@
+Canary Releases Explained
+📚 Part 31 of our System Design series
+
+Learn how canary releases let you safely roll out new software updates to a small fraction of users before hitting your entire production audience.
+
+In this post, you'll learn:
+✅ What Is a Canary?
+✅ Traffic Splitting
+✅ Automated Rollback
+✅ Gradual Ramp-Up
+✅ A real-world scenario
+
+Have you ever experienced a bad deployment that a canary release could have prevented?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 32.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #devops #deployments #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

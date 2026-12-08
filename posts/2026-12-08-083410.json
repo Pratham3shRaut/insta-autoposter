@@ -1,0 +1,101 @@
+{
+  "topic": "System Design #31",
+  "title": "Canary Releases Explained",
+  "intro": "Learn how canary releases let you safely roll out new software updates to a small fraction of users before hitting your entire production audience.",
+  "slides": [
+    {
+      "heading": "What Is a Canary?",
+      "subtitle": "Testing changes live with real users safely",
+      "explain": "A canary release is a deployment strategy where you push a new version of your software to a tiny subset of production users. If bugs appear, only that small group is affected, minimizing total system risk.",
+      "points": [
+        "Named after miners using birds for safety",
+        "Direct traffic to a small slice of users",
+        "Monitor error rates and system metrics"
+      ],
+      "flow": [
+        "Users",
+        "Router",
+        "Canary (5%)",
+        "Stable (95%)"
+      ],
+      "examples": [
+        "Routing 5% of users",
+        "Beta feature flag test"
+      ]
+    },
+    {
+      "heading": "Traffic Splitting",
+      "subtitle": "Routing requests between old and new",
+      "explain": "Your load balancer or API gateway handles the traffic split. It directs a defined percentage of incoming requests to the new service version while sending the rest to the stable version.",
+      "points": [
+        "Configured at the load balancer level",
+        "Can split by percentage or user ID",
+        "Dynamic adjustment of weights"
+      ],
+      "flow": [
+        "Gateway",
+        "Splitter",
+        "v2 (10%)",
+        "v1 (90%)"
+      ],
+      "examples": [
+        "Nginx weight rules",
+        "Service mesh routing"
+      ]
+    },
+    {
+      "heading": "Automated Rollback",
+      "subtitle": "Catching errors before humans do",
+      "explain": "Success relies on automated metrics watching. If the canary environment spikes in error rates or latency, the deployment pipeline automatically rolls back traffic to the stable version.",
+      "points": [
+        "Watch HTTP 5xx error rates closely",
+        "Track p99 latency regressions",
+        "Trigger instant automated rollback"
+      ],
+      "flow": [
+        "Metrics",
+        "Alert",
+        "Rollback",
+        "Stable v1"
+      ],
+      "examples": [
+        "Prometheus alert rules",
+        "Automatic traffic revert"
+      ]
+    },
+    {
+      "heading": "Gradual Ramp-Up",
+      "subtitle": "Scaling trust as metrics stay green",
+      "explain": "Once the canary runs stable for a set window, you progressively increase its traffic share. You might step from 5% to 25%, then 50%, until 100% of your production traffic runs on the new version.",
+      "points": [
+        "Stepwise traffic percentage increases",
+        "Soak time at each threshold",
+        "Final promotion to full release"
+      ],
+      "flow": [
+        "5% traffic",
+        "25% traffic",
+        "50% traffic",
+        "100% release"
+      ],
+      "examples": [
+        "Phased rollouts",
+        "Progressive delivery"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Your team pushed a new microservice update that caused a memory leak, crashing the entire cluster for all users.",
+    "problem": "A big-bang deployment exposed 100% of your production traffic to an untested code path simultaneously.",
+    "fix": "Implement canary releases to route only 2% of traffic to the new version and auto-rollback if memory usage spikes.",
+    "takeaway": "Test in production safely by limiting blast radius."
+  },
+  "cta": "Have you ever experienced a bad deployment that a canary release could have prevented?",
+  "tags": [
+    "systemdesign",
+    "devops",
+    "deployments"
+  ],
+  "series": "System Design",
+  "part": 31
+}
