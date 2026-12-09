@@ -1,0 +1,98 @@
+{
+  "topic": "System Design #32",
+  "title": "Database Query Optimization",
+  "intro": "As your application grows, slow queries can bring your entire system to a crawl. Learn how to diagnose bottlenecks and optimize your database reads.",
+  "slides": [
+    {
+      "heading": "The Slow Log",
+      "subtitle": "Find queries taking too long",
+      "explain": "Most databases have a slow query log. This feature records any query that exceeds a specific execution threshold, helping you spot performance drains.",
+      "points": [
+        "Enable log in your DB config",
+        "Set a threshold like 500ms",
+        "Review daily for top offenders"
+      ],
+      "flow": [
+        "Incoming Query",
+        "Execution",
+        "Slow Log Check",
+        "Disk Write"
+      ],
+      "examples": [
+        "PostgreSQL pg_stat_statements",
+        "MySQL slow_query_log"
+      ]
+    },
+    {
+      "heading": "Execution Plans",
+      "subtitle": "See how your database reads data",
+      "explain": "The EXPLAIN command shows you the execution plan chosen by the database engine. It reveals if your query scans every table row or uses an index.",
+      "points": [
+        "Prefix queries with EXPLAIN",
+        "Look for full table scans",
+        "Check estimated row counts"
+      ],
+      "flow": [
+        "EXPLAIN",
+        "Parser",
+        "Optimizer",
+        "Cost Tree"
+      ],
+      "examples": [
+        "EXPLAIN SELECT * FROM users"
+      ]
+    },
+    {
+      "heading": "Index Targeting",
+      "subtitle": "Add indexes for fast lookups",
+      "explain": "Indexes act like a book index, allowing the database to find rows without scanning the whole table. Only add indexes for columns used in WHERE or JOIN clauses.",
+      "points": [
+        "Speeds up read operations",
+        "Slows down write operations",
+        "Use composite for multi-columns"
+      ],
+      "flow": [
+        "Query",
+        "B-Tree Index",
+        "Direct Pointer",
+        "Row Fetch"
+      ],
+      "examples": [
+        "CREATE INDEX idx_email"
+      ]
+    },
+    {
+      "heading": "N+1 Query Problem",
+      "subtitle": "Avoid making requests in loops",
+      "explain": "An N+1 problem happens when your code fetches a parent record, then runs a separate query for each child record in a loop, hammering the database.",
+      "points": [
+        "Common in ORMs like Hibernate",
+        "Fix by using JOIN or IN clauses",
+        "Monitor query counts per request"
+      ],
+      "flow": [
+        "1 Parent Query",
+        "N Child Queries",
+        "High Latency"
+      ],
+      "examples": [
+        "Lazy loading loops",
+        "GraphQL nested resolvers"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our user dashboard load time spiked from 200ms to 4 seconds after launching a new feature.",
+    "problem": "An ORM was fetching user profiles and running a separate query for every single notification in a loop.",
+    "fix": "Replaced the loop with a single JOIN query and added an index on the user_id foreign key column.",
+    "takeaway": "Always inspect ORM queries and index foreign keys early."
+  },
+  "cta": "What is the longest-running database query you have ever had to fix?",
+  "tags": [
+    "systemdesign",
+    "databases",
+    "backend"
+  ],
+  "series": "System Design",
+  "part": 32
+}

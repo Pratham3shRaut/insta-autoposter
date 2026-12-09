@@ -1,0 +1,20 @@
+Database Query Optimization
+📚 Part 32 of our System Design series
+
+As your application grows, slow queries can bring your entire system to a crawl. Learn how to diagnose bottlenecks and optimize your database reads.
+
+In this post, you'll learn:
+✅ The Slow Log
+✅ Execution Plans
+✅ Index Targeting
+✅ N+1 Query Problem
+✅ A real-world scenario
+
+What is the longest-running database query you have ever had to fix?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 33.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #databases #backend #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
