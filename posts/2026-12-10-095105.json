@@ -1,0 +1,98 @@
+{
+  "topic": "System Design #33",
+  "title": "Blue-Green Deployments",
+  "intro": "Learn how to update production systems with zero downtime and instant rollback capabilities using the blue-green deployment strategy.",
+  "slides": [
+    {
+      "heading": "The Core Concept",
+      "subtitle": "Two identical production environments running side by side",
+      "explain": "A blue-green deployment uses two identical production environments called Blue and Green. At any given time, only one environment is live and serving all production traffic while the other sits idle.",
+      "points": [
+        "Blue acts as the current live environment",
+        "Green acts as the new staging or update target",
+        "Only one handles active user requests"
+      ],
+      "flow": [
+        "Users",
+        "Router",
+        "Blue (Live)",
+        "Green (Idle)"
+      ],
+      "examples": [
+        "Environment A",
+        "Environment B"
+      ]
+    },
+    {
+      "heading": "The Deployment",
+      "subtitle": "Deploying updates to the idle environment",
+      "explain": "When a new version of your software is ready, you deploy it to the idle environment. Since real users are not interacting with this environment, you can run extensive tests and final checks safely.",
+      "points": [
+        "Live environment remains untouched",
+        "Updates go directly to the idle environment",
+        "Smoke tests run on the updated stack"
+      ],
+      "flow": [
+        "New Code",
+        "Green (Deploy)",
+        "Smoke Tests"
+      ],
+      "examples": [
+        "Version 2.0 release",
+        "Staging check"
+      ]
+    },
+    {
+      "heading": "The Traffic Switch",
+      "subtitle": "Flipping the switch to point users to the new version",
+      "explain": "Once the idle environment passes all tests, you update your router or load balancer configuration to instantly point all incoming user traffic from the old environment to the newly updated one.",
+      "points": [
+        "Router updates target environment",
+        "Traffic shift happens instantly",
+        "Users now access the new version"
+      ],
+      "flow": [
+        "Router",
+        "Switch",
+        "Green (Live)"
+      ],
+      "examples": [
+        "DNS update",
+        "Load balancer rule"
+      ]
+    },
+    {
+      "heading": "Instant Rollback",
+      "subtitle": "Fallback protection if critical bugs appear",
+      "explain": "If a critical bug slips through into production, you do not need to scramble to deploy a hotfix. You simply flip the router back to the old environment, restoring service in seconds.",
+      "points": [
+        "Old environment kept running temporarily",
+        "Rollback is just a routing change",
+        "Minimizes total user downtime"
+      ],
+      "flow": [
+        "Bug Found",
+        "Router",
+        "Blue (Restore)"
+      ],
+      "examples": [
+        "Emergency revert",
+        "Quick recovery"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our team pushed a major update to production on Friday afternoon and a database migration broke checkout for all customers.",
+    "problem": "We had to scramble to write a hotfix while thousands of users experienced failed transactions and total downtime.",
+    "fix": "We implemented a blue-green deployment pipeline so updates happen on an idle stack and rollbacks take a single routing change.",
+    "takeaway": "Keep an identical idle environment ready for instant traffic switches."
+  },
+  "cta": "Have you ever had to roll back a catastrophic production deployment?",
+  "tags": [
+    "systemdesign",
+    "devops",
+    "deployment"
+  ],
+  "series": "System Design",
+  "part": 33
+}

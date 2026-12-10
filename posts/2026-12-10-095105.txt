@@ -1,0 +1,20 @@
+Blue-Green Deployments
+📚 Part 33 of our System Design series
+
+Learn how to update production systems with zero downtime and instant rollback capabilities using the blue-green deployment strategy.
+
+In this post, you'll learn:
+✅ The Core Concept
+✅ The Deployment
+✅ The Traffic Switch
+✅ Instant Rollback
+✅ A real-world scenario
+
+Have you ever had to roll back a catastrophic production deployment?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 34.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #devops #deployment #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
