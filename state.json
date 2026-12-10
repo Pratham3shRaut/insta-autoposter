@@ -1,6 +1,6 @@
 {
   "next_index": 17,
-  "last_published_date": "2026-12-09",
+  "last_published_date": "2026-12-10",
   "history": [
     {
       "date": "2026-10-14",
@@ -516,6 +516,14 @@
       "kind": "carousel",
       "series": "System Design",
       "part": 32
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Blue-Green Deployments",
+      "media_id": "18102173828240748",
+      "kind": "carousel",
+      "series": "System Design",
+      "part": 33
     }
   ]
 }
