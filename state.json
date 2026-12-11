@@ -1,6 +1,6 @@
 {
   "next_index": 17,
-  "last_published_date": "2026-12-10",
+  "last_published_date": "2026-12-11",
   "history": [
     {
       "date": "2026-10-14",
@@ -524,6 +524,14 @@
       "kind": "carousel",
       "series": "System Design",
       "part": 33
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Feature Flags Explained",
+      "media_id": "18136368820684179",
+      "kind": "carousel",
+      "series": "System Design",
+      "part": 34
     }
   ]
 }
