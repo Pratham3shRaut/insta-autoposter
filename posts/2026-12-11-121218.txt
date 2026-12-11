@@ -1,0 +1,20 @@
+Feature Flags Explained
+📚 Part 34 of our System Design series
+
+Learn how feature flags let you toggle features on and off in production without redeploying your code.
+
+In this post, you'll learn:
+✅ What Are Flags?
+✅ Targeted Rollouts
+✅ Instant Rollbacks
+✅ Architecture
+✅ A real-world scenario
+
+Have you ever had to scramble to fix a broken Friday deployment?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 35.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #devops #softwareengineering #webdevelopment #webdev #programming #coding #developer #100daysofcode

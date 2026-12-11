@@ -1,0 +1,86 @@
+{
+  "topic": "System Design #34",
+  "title": "Feature Flags Explained",
+  "intro": "Learn how feature flags let you toggle features on and off in production without redeploying your code.",
+  "slides": [
+    {
+      "heading": "What Are Flags?",
+      "subtitle": "Control features without deploying new code",
+      "explain": "A feature flag is a simple conditional check in your code controlled by a remote configuration service. Instead of deploying a code change to release a feature, you simply flip a boolean toggle in a dashboard.",
+      "points": [
+        "Replaces code deploys with toggles",
+        "Controlled via remote dashboard",
+        "Evaluated instantly in real-time"
+      ],
+      "examples": [
+        "if (feature.isEnabled)",
+        "Remote toggle",
+        "Boolean configuration"
+      ]
+    },
+    {
+      "heading": "Targeted Rollouts",
+      "subtitle": "Release features to specific user segments",
+      "explain": "Flags let you scope new features to internal employees, beta testers, or a small percentage of users. This limits the blast radius of potential bugs and gathers real-world feedback safely.",
+      "points": [
+        "Test with internal staff first",
+        "Gradual percentage rollouts",
+        "Target by user ID or region"
+      ],
+      "examples": [
+        "Beta testers only",
+        "10 percent traffic",
+        "Internal employees"
+      ]
+    },
+    {
+      "heading": "Instant Rollbacks",
+      "subtitle": "Kill broken features in seconds",
+      "explain": "When a newly released feature causes errors in production, reverting a slow git deployment can take precious time. With a feature flag, you just turn the switch off to instantly restore stability.",
+      "points": [
+        "Zero downtime emergency fix",
+        "Bypasses slow CI/CD pipelines",
+        "Reduces production stress"
+      ],
+      "examples": [
+        "Kill switch",
+        "Instant disable",
+        "Emergency toggle"
+      ]
+    },
+    {
+      "heading": "Architecture",
+      "subtitle": "How flags evaluate requests at scale",
+      "explain": "Your app queries a lightweight local cache or SDK to check flag status, avoiding slow network calls on every request. The flag management platform handles the remote state sync asynchronously.",
+      "points": [
+        "Local SDK cache for speed",
+        "Async state synchronization",
+        "Fallback defaults on error"
+      ],
+      "flow": [
+        "App Request",
+        "Local SDK Check",
+        "Remote Sync"
+      ],
+      "examples": [
+        "LaunchDarkly",
+        "Unleash",
+        "Custom Redis cache"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "We deployed a major checkout update on Friday afternoon, which immediately broke payments for half of our mobile users.",
+    "problem": "Rolling back required a tedious git revert and a 45-minute build pipeline, leaving users stranded during peak traffic.",
+    "fix": "We wrapped the checkout code in a feature flag so we could disable the broken UI instantly with a single toggle click.",
+    "takeaway": "Decouple deployment from release using feature flags."
+  },
+  "cta": "Have you ever had to scramble to fix a broken Friday deployment?",
+  "tags": [
+    "systemdesign",
+    "devops",
+    "softwareengineering"
+  ],
+  "series": "System Design",
+  "part": 34
+}
