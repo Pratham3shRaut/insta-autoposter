@@ -1,0 +1,88 @@
+{
+  "topic": "System Design #35",
+  "title": "Database Connection Pooling",
+  "intro": "Every time your app talks to a database, opening a new TCP connection is painfully slow. Connection pooling keeps a cache of ready connections open and saves your system from crashing under heavy traffic.",
+  "slides": [
+    {
+      "heading": "The Connection Cost",
+      "subtitle": "Why opening new database connections kills performance",
+      "explain": "Establishing a fresh network socket, running TCP handshakes, and authenticating takes valuable CPU time and milliseconds. If thousands of requests do this concurrently, your database will quickly run out of memory and crash.",
+      "points": [
+        "TCP handshakes add latency",
+        "Databases have max connection limits",
+        "Spikes cause immediate failure"
+      ],
+      "flow": [
+        "Request",
+        "Open Socket",
+        "Auth",
+        "Query"
+      ],
+      "examples": [
+        "TCP Handshake",
+        "Database Auth"
+      ]
+    },
+    {
+      "heading": "What is a Pool?",
+      "subtitle": "Reusing persistent database connections like a rental fleet",
+      "explain": "Instead of opening and closing sockets per query, your app starts a pool of persistent connections at startup. When a request needs data, it borrows a connection, runs the query instantly, and returns it to the pool.",
+      "points": [
+        "Created once at app startup",
+        "Shared across incoming requests",
+        "Returned immediately after use"
+      ],
+      "flow": [
+        "Borrow",
+        "Query",
+        "Return"
+      ],
+      "examples": [
+        "HikariCP",
+        "pgpool-II"
+      ]
+    },
+    {
+      "heading": "Sizing the Pool",
+      "subtitle": "Finding the sweet spot between too small and too large",
+      "explain": "A pool that is too small leaves requests waiting in a long queue, increasing latency. A pool that is too large overwhelms the database CPU with too many concurrent active transactions, destroying your overall throughput.",
+      "points": [
+        "Too small causes request queues",
+        "Too large exhausts DB resources",
+        "Formula balances CPU and cores"
+      ],
+      "examples": [
+        "Queue Timeouts",
+        "CPU Saturation"
+      ]
+    },
+    {
+      "heading": "Health and Lifetime",
+      "subtitle": "Handling dropped sockets and stale connections safely",
+      "explain": "Network glitches can silently drop idle database connections. Good connection pools run periodic heartbeat checks, test connections before handing them out, and automatically recycle stale sockets to prevent runtime query errors.",
+      "points": [
+        "Periodic heartbeat checks",
+        "Evict stale or dead sockets",
+        "Prevent lost connection errors"
+      ],
+      "examples": [
+        "Heartbeat Ping",
+        "Max Lifetime"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our flash sale launched and traffic spiked to 5,000 requests per second, instantly throwing database connection errors.",
+    "problem": "Every incoming HTTP request tried to open a brand new TCP connection, exhausting the database max connection limit in seconds.",
+    "fix": "We implemented a connection pool with a hard limit of 50 persistent connections and set a request wait queue for traffic spikes.",
+    "takeaway": "Always pool your database connections to handle traffic spikes safely."
+  },
+  "cta": "Have you ever faced a database outage due to running out of open connections?",
+  "tags": [
+    "systemdesign",
+    "databases",
+    "backend"
+  ],
+  "series": "System Design",
+  "part": 35
+}

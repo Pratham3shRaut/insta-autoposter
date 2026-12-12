@@ -1,0 +1,20 @@
+Database Connection Pooling
+📚 Part 35 of our System Design series
+
+Every time your app talks to a database, opening a new TCP connection is painfully slow. Connection pooling keeps a cache of ready connections open and saves your system from crashing under heavy traffic.
+
+In this post, you'll learn:
+✅ The Connection Cost
+✅ What is a Pool?
+✅ Sizing the Pool
+✅ Health and Lifetime
+✅ A real-world scenario
+
+Have you ever faced a database outage due to running out of open connections?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 36.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #databases #backend #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
