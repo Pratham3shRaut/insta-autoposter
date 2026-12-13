@@ -1,0 +1,21 @@
+Distributed Caching
+📚 Part 36 of our System Design series
+
+When a single cache server cannot handle your app's memory needs or traffic load, it is time to scale out. Learn how distributed caching keeps large systems lightning fast.
+
+In this post, you'll learn:
+✅ The Scaling Wall
+✅ Distributed Cache
+✅ Consistent Hashing
+✅ Cache Eviction
+✅ Replication & Failover
+✅ A real-world scenario
+
+Have you ever faced a thundering herd problem when a cache node went down?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 37.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #backend #architecture #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

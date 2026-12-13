@@ -1,0 +1,96 @@
+{
+  "topic": "System Design #36",
+  "title": "Distributed Caching",
+  "intro": "When a single cache server cannot handle your app's memory needs or traffic load, it is time to scale out. Learn how distributed caching keeps large systems lightning fast.",
+  "slides": [
+    {
+      "heading": "The Scaling Wall",
+      "subtitle": "Why single-node caches eventually run out of space",
+      "explain": "A local cache lives in one server's memory. As your user base grows, the dataset quickly exceeds what a single machine can store, causing memory errors and slow database fallbacks.",
+      "points": [
+        "Single servers have memory limits",
+        "Traffic spikes overwhelm one node",
+        "Data loss occurs if the node fails"
+      ],
+      "examples": [
+        "Redis single instance",
+        "RAM limits"
+      ]
+    },
+    {
+      "heading": "Distributed Cache",
+      "subtitle": "Pooling RAM across multiple machines",
+      "explain": "A distributed cache spans multiple servers, acting as a single, massive in-memory storage pool. This allows systems to handle terabytes of cached data and millions of requests per second.",
+      "points": [
+        "Pools RAM from multiple nodes",
+        "Horizontally scalable storage",
+        "High availability setups"
+      ],
+      "examples": [
+        "Redis Cluster",
+        "Memcached"
+      ]
+    },
+    {
+      "heading": "Consistent Hashing",
+      "subtitle": "Finding where your cached data lives",
+      "explain": "Instead of hardcoding servers, consistent hashing maps both keys and nodes onto a circular ring. When nodes join or leave, only a tiny fraction of keys need to be relocated.",
+      "points": [
+        "Maps keys to specific nodes",
+        "Minimizes rehashing on changes",
+        "Balances cluster load"
+      ],
+      "flow": [
+        "Hash Key",
+        "Hash Ring",
+        "Target Node"
+      ],
+      "examples": [
+        "Hash ring",
+        "Virtual nodes"
+      ]
+    },
+    {
+      "heading": "Cache Eviction",
+      "subtitle": "Deciding what stays and what goes",
+      "explain": "RAM is finite, so your distributed cache needs strategies to remove old data when full. Algorithms like Least Recently Used ensure hot data stays while cold data gets dropped.",
+      "points": [
+        "Manages finite cluster memory",
+        "Evicts stale or cold items",
+        "Maintains high hit rates"
+      ],
+      "examples": [
+        "LRU algorithm",
+        "TTL expiration"
+      ]
+    },
+    {
+      "heading": "Replication & Failover",
+      "subtitle": "Preventing outages when nodes crash",
+      "explain": "If a cache node dies, losing its data can slam your database with a thundering herd. Distributed caches replicate keys across multiple nodes so backups take over instantly if a primary fails.",
+      "points": [
+        "Copies data to replica nodes",
+        "Automatic failover handling",
+        "Protects downstream databases"
+      ],
+      "examples": [
+        "Master-replica",
+        "Sentinel"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our single Redis node hit 100 percent memory utilization during a flash sale, causing widespread cache misses.",
+    "problem": "The sudden flood of requests bypassed the cache entirely, overwhelming our primary database and crashing the checkout service.",
+    "fix": "We migrated to a distributed Redis cluster using consistent hashing and replica nodes to spread memory load and prevent single-point failures.",
+    "takeaway": "Scale your cache horizontally before your database feels the pain."
+  },
+  "cta": "Have you ever faced a thundering herd problem when a cache node went down?",
+  "tags": [
+    "systemdesign",
+    "backend",
+    "architecture"
+  ],
+  "series": "System Design",
+  "part": 36
+}
