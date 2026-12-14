@@ -1,0 +1,20 @@
+Distributed Locking Explained
+📚 Part 37 of our System Design series
+
+When multiple services try to update the same resource, race conditions happen. Learn how distributed locks prevent data corruption across servers.
+
+In this post, you'll learn:
+✅ The Race Condition
+✅ What is a Lock?
+✅ Redis & Redlock
+✅ The TTL Dilemma
+✅ A real-world scenario
+
+Have you ever faced an inventory overselling bug in production?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 38.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #backend #architecture #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

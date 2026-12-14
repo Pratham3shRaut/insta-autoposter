@@ -1,0 +1,76 @@
+{
+  "topic": "System Design #37",
+  "title": "Distributed Locking Explained",
+  "intro": "When multiple services try to update the same resource, race conditions happen. Learn how distributed locks prevent data corruption across servers.",
+  "slides": [
+    {
+      "heading": "The Race Condition",
+      "subtitle": "Two servers write at the exact same time",
+      "explain": "In a distributed system, multiple instances of an app run simultaneously. If two servers read the same database row and update it together, one write will silently overwrite the other, corrupting data.",
+      "points": [
+        "Multiple servers share state",
+        "Concurrent reads cause data loss",
+        "Local app locks do not cross servers"
+      ],
+      "examples": [
+        "Inventory overselling",
+        "Duplicate payments"
+      ]
+    },
+    {
+      "heading": "What is a Lock?",
+      "subtitle": "A gatekeeper for shared resources",
+      "explain": "A distributed lock ensures only one server can access a specific resource at a time. The first server to acquire the lock gets access, while all other servers must wait or fail fast.",
+      "points": [
+        "Only one owner at a time",
+        "Prevents simultaneous mutations",
+        "Requires external coordination"
+      ],
+      "examples": [
+        "Database row lock",
+        "Redis mutex"
+      ]
+    },
+    {
+      "heading": "Redis & Redlock",
+      "subtitle": "Fast locks using in-memory stores",
+      "explain": "A common pattern uses Redis with an expiration time. A server sets a key with a unique value only if it does not exist. The expiration prevents permanent deadlocks if the server crashes.",
+      "points": [
+        "Uses SETNX command",
+        "Always requires a TTL expiry",
+        "Redlock algorithm for clusters"
+      ],
+      "examples": [
+        "SET lock:item 123 NX PX 5000"
+      ]
+    },
+    {
+      "heading": "The TTL Dilemma",
+      "subtitle": "Handling long-running tasks safely",
+      "explain": "If a task takes longer than the lock expiration time, the lock expires and another server grabs it. This defeats the lock. Systems solve this using lock extension or watchdogs.",
+      "points": [
+        "Expired locks cause overlap",
+        "Background renewal threads",
+        "Fencing tokens prevent stale writes"
+      ],
+      "examples": [
+        "Redission watchdog",
+        "Fencing token counters"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our flash sale backend ran on three pods. Two users checked out the last item simultaneously, and both orders went through successfully.",
+    "problem": "Without a distributed lock, both pods read stock as 1, decremented it independently, and oversold our inventory by one unit.",
+    "fix": "We added a Redis distributed lock around the checkout function, forcing concurrent requests for the same product ID to queue up safely.",
+    "takeaway": "Always use distributed locks for critical concurrent mutations."
+  },
+  "cta": "Have you ever faced an inventory overselling bug in production?",
+  "tags": [
+    "systemdesign",
+    "backend",
+    "architecture"
+  ],
+  "series": "System Design",
+  "part": 37
+}
