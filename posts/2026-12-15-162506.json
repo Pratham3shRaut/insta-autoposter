@@ -1,0 +1,87 @@
+{
+  "topic": "System Design #37",
+  "title": "Write-Ahead Logging Explained",
+  "intro": "Learn how databases guarantee durability and survive sudden crashes without losing your precious data updates.",
+  "slides": [
+    {
+      "heading": "The Crash Dilemma",
+      "subtitle": "Writing directly to disk is painfully slow.",
+      "explain": "Writing random updates directly to disk tables is slow because disks seek mechanically. To speed things up, databases modify data in fast memory first. But if the power cuts out, that memory is wiped instantly.",
+      "points": [
+        "Memory is fast but volatile",
+        "Disk storage is slow but safe",
+        "Sudden crashes risk data loss"
+      ],
+      "examples": [
+        "Power outage",
+        "Kernel panic"
+      ]
+    },
+    {
+      "heading": "Enter the WAL",
+      "subtitle": "Log changes sequentially before touching tables.",
+      "explain": "Write-Ahead Logging solves this by forcing every change into a sequential log file on disk before updating the actual database tables. Appending sequentially to a disk file is lightning fast compared to random writes.",
+      "points": [
+        "Appends are sequential disk writes",
+        "Changes recorded before memory",
+        "Guarantees update persistence"
+      ],
+      "flow": [
+        "Mutation",
+        "Append WAL",
+        "Memory Update"
+      ],
+      "examples": [
+        "PostgreSQL WAL",
+        "MySQL Redo Log"
+      ]
+    },
+    {
+      "heading": "Crash Recovery",
+      "subtitle": "Replaying the log to restore state.",
+      "explain": "When a crashed database boots back up, it runs a recovery phase. It reads the Write-Ahead Log from disk and replays any committed transactions that never made it into the persistent table files.",
+      "points": [
+        "Scans log after reboot",
+        "Replays committed mutations",
+        "Brings storage back in sync"
+      ],
+      "flow": [
+        "Boot Up",
+        "Read WAL",
+        "Replay"
+      ],
+      "examples": [
+        "Database restart",
+        "Roll-forward phase"
+      ]
+    },
+    {
+      "heading": "Checkpoints",
+      "subtitle": "Cleaning up logs to save disk space.",
+      "explain": "Logs cannot grow infinitely. Databases periodically perform checkpoints, flushing dirty memory pages safely to disk tables. Once flushed, older log entries are no longer needed for recovery and can be safely purged.",
+      "points": [
+        "Flushes memory pages to disk",
+        "Marks safe log truncation points",
+        "Prevents infinite disk growth"
+      ],
+      "examples": [
+        "Checkpoint thread",
+        "Log truncation"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our payment database rebooted unexpectedly under heavy traffic, and users reported missing transaction records.",
+    "problem": "Unflushed memory updates were lost during the crash because data was written to tables asynchronously.",
+    "fix": "Enabling strict Write-Ahead Logging ensured every transaction hit the disk log before being marked successful.",
+    "takeaway": "Always log changes to disk sequentially before updating tables."
+  },
+  "cta": "Have you ever had to recover a corrupted database after a sudden server crash?",
+  "tags": [
+    "systemdesign",
+    "databases",
+    "backend"
+  ],
+  "series": "System Design",
+  "part": 37
+}

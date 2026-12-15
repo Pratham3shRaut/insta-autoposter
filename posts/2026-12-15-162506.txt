@@ -1,0 +1,20 @@
+Write-Ahead Logging Explained
+📚 Part 37 of our System Design series
+
+Learn how databases guarantee durability and survive sudden crashes without losing your precious data updates.
+
+In this post, you'll learn:
+✅ The Crash Dilemma
+✅ Enter the WAL
+✅ Crash Recovery
+✅ Checkpoints
+✅ A real-world scenario
+
+Have you ever had to recover a corrupted database after a sudden server crash?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 38.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #databases #backend #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
