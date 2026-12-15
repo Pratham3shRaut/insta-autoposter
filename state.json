@@ -1,6 +1,6 @@
 {
   "next_index": 17,
-  "last_published_date": "2026-12-13",
+  "last_published_date": "2026-12-15",
   "history": [
     {
       "date": "2026-10-14",
@@ -548,6 +548,14 @@
       "kind": "carousel",
       "series": "System Design",
       "part": 36
+    },
+    {
+      "date": "2026-12-15",
+      "title": "Write-Ahead Logging Explained",
+      "media_id": "18135494911688424",
+      "kind": "carousel",
+      "series": "System Design",
+      "part": 37
     }
   ]
 }
