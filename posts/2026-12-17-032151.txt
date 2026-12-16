@@ -1,0 +1,20 @@
+Gossip Protocols Explained
+📚 Part 39 of our System Design series
+
+In distributed systems, nodes need a way to share state without a central coordinator. Here is how gossip protocols keep large clusters synchronized.
+
+In this post, you'll learn:
+✅ The Rumor Spread
+✅ Anti-Entropy
+✅ Failure Detection
+✅ Why Use Gossip?
+✅ A real-world scenario
+
+Have you ever built or debugged a distributed cluster using gossip protocols?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 40.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #backend #architecture #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

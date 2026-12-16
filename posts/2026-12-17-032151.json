@@ -1,0 +1,82 @@
+{
+  "topic": "System Design #39",
+  "title": "Gossip Protocols Explained",
+  "intro": "In distributed systems, nodes need a way to share state without a central coordinator. Here is how gossip protocols keep large clusters synchronized.",
+  "slides": [
+    {
+      "heading": "The Rumor Spread",
+      "subtitle": "How nodes share state without central servers",
+      "explain": "A gossip protocol mimics how rumors spread in a population. Periodically, a node picks a random peer and shares its state, causing information to cascade through the cluster quickly.",
+      "points": [
+        "Nodes pick random peers periodically",
+        "State data spreads exponentially fast",
+        "No central coordinator required"
+      ],
+      "flow": [
+        "Node A",
+        "Picks Random B",
+        "Shares State"
+      ],
+      "examples": [
+        "Cluster membership",
+        "Failure detection"
+      ]
+    },
+    {
+      "heading": "Anti-Entropy",
+      "subtitle": "Ensuring all nodes eventually match",
+      "explain": "While random peer updates are fast, they can miss nodes. Anti-entropy runs in the background, where nodes periodically compare their entire datasets and reconcile differences to guarantee consistency.",
+      "points": [
+        "Background reconciliation process",
+        "Compares full datasets between peers",
+        "Guarantees eventual consistency"
+      ],
+      "examples": [
+        "Merkle trees",
+        "Full state sync"
+      ]
+    },
+    {
+      "heading": "Failure Detection",
+      "subtitle": "Spotting dead nodes through silence",
+      "explain": "Nodes track how long it has been since they heard from their peers. If a node stops gossiping or responding to heartbeat checks, the cluster marks it as dead and routes traffic around it.",
+      "points": [
+        "Tracks time since last contact",
+        "Decentralized suspicion mechanism",
+        "Updates cluster topology safely"
+      ],
+      "examples": [
+        "Heartbeat timeouts",
+        "Suspect lists"
+      ]
+    },
+    {
+      "heading": "Why Use Gossip?",
+      "subtitle": "Resilience and scale in large systems",
+      "explain": "Traditional master-node heartbeats fail at scale because the master becomes a bottleneck. Gossip protocols scale horizontally with zero single points of failure, handling thousands of nodes with ease.",
+      "points": [
+        "No single point of failure",
+        "Highly resilient to network partitions",
+        "Scales effortlessly to thousands of nodes"
+      ],
+      "examples": [
+        "Cassandra rings",
+        "Consul services"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our 500-node Cassandra cluster suffered a master bottleneck when tracking node health using a central coordinator.",
+    "problem": "The central monitoring node crashed under the sheer volume of heartbeat pings, blinding the cluster to actual server outages.",
+    "fix": "We switched to a decentralized gossip protocol where nodes randomly ping a few peers, eliminating the central bottleneck entirely.",
+    "takeaway": "Decentralize node communication to survive massive scale."
+  },
+  "cta": "Have you ever built or debugged a distributed cluster using gossip protocols?",
+  "tags": [
+    "systemdesign",
+    "backend",
+    "architecture"
+  ],
+  "series": "System Design",
+  "part": 39
+}
