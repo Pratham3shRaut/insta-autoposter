@@ -1,0 +1,20 @@
+Token Bucket Rate Limiting
+📚 Part 38 of our System Design series
+
+Learn how the Token Bucket algorithm manages traffic spikes smoothly in distributed backend architectures.
+
+In this post, you'll learn:
+✅ The Core Concept
+✅ Refill Rate
+✅ Handling Bursts
+✅ Redis Implementation
+✅ A real-world scenario
+
+Have you ever used Redis to implement custom rate limiting in your apps?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 39.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #backend #architecture #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

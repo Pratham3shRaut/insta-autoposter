@@ -1,0 +1,87 @@
+{
+  "topic": "System Design #38",
+  "title": "Token Bucket Rate Limiting",
+  "intro": "Learn how the Token Bucket algorithm manages traffic spikes smoothly in distributed backend architectures.",
+  "slides": [
+    {
+      "heading": "The Core Concept",
+      "subtitle": "How tokens represent permission to make requests",
+      "explain": "A bucket holds a maximum number of tokens. Every incoming request takes one token from the bucket. If the bucket is empty, the request is rejected or delayed.",
+      "points": [
+        "Bucket has a max capacity",
+        "Each request consumes a token",
+        "Empty bucket means rejection"
+      ],
+      "flow": [
+        "Request",
+        "Check Token",
+        "Process"
+      ],
+      "examples": [
+        "API calls",
+        "Login attempts"
+      ]
+    },
+    {
+      "heading": "Refill Rate",
+      "subtitle": "Adding tokens back consistently over time",
+      "explain": "Tokens are added back to the bucket at a steady, fixed rate (e.g., 10 tokens per second). This ensures ongoing users can always make requests as long as they stay within the limit.",
+      "points": [
+        "Fixed refill frequency",
+        "Never exceeds max capacity",
+        "Keeps APIs healthy"
+      ],
+      "examples": [
+        "10 tokens per sec",
+        "Background worker"
+      ]
+    },
+    {
+      "heading": "Handling Bursts",
+      "subtitle": "Allowing short spikes without crashing the server",
+      "explain": "Unlike simpler algorithms, the token bucket naturally allows burst traffic. If a user is idle, tokens accumulate up to the max capacity, letting them send a quick batch of requests all at once.",
+      "points": [
+        "Idling builds up tokens",
+        "Absorbs sudden traffic spikes",
+        "Graceful traffic handling"
+      ],
+      "flow": [
+        "Idle Time",
+        "Tokens Fill",
+        "Burst Allowed"
+      ],
+      "examples": [
+        "Page refresh burst",
+        "Batch data upload"
+      ]
+    },
+    {
+      "heading": "Redis Implementation",
+      "subtitle": "Storing bucket state in a fast distributed cache",
+      "explain": "In distributed systems, you cannot store tokens in local server memory. Instead, you use Redis to store the current token count and last updated timestamp for each user ID.",
+      "points": [
+        "Uses Redis for shared state",
+        "Atomic operations via Lua",
+        "Scales across multiple servers"
+      ],
+      "examples": [
+        "Redis hash",
+        "Lua script execution"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our public API went down during a marketing email blast because thousands of clients hit our endpoints simultaneously.",
+    "problem": "Without a token bucket limiter, the sudden traffic surge overwhelmed our database connections and crashed all backend pods.",
+    "fix": "We implemented a Redis-backed token bucket rate limiter at the API gateway to absorb bursts and smoothly throttle excess requests.",
+    "takeaway": "Token buckets allow legitimate traffic bursts while protecting your backend."
+  },
+  "cta": "Have you ever used Redis to implement custom rate limiting in your apps?",
+  "tags": [
+    "systemdesign",
+    "backend",
+    "architecture"
+  ],
+  "series": "System Design",
+  "part": 38
+}
