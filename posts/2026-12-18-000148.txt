@@ -1,0 +1,20 @@
+Distributed Locking Explained
+📚 Part 40 of our System Design series
+
+When multiple microservices try to update the same shared resource simultaneously, race conditions happen. Here is how distributed locks keep your data safe across clusters.
+
+In this post, you'll learn:
+✅ The Race Condition
+✅ Distributed Locks
+✅ Lease Expiration
+✅ Fencing Tokens
+✅ A real-world scenario
+
+Have you ever run into race conditions across microservices, and how did you solve them?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 41.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #backend #architecture #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

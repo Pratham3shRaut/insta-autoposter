@@ -1,0 +1,83 @@
+{
+  "topic": "System Design #40",
+  "title": "Distributed Locking Explained",
+  "intro": "When multiple microservices try to update the same shared resource simultaneously, race conditions happen. Here is how distributed locks keep your data safe across clusters.",
+  "slides": [
+    {
+      "heading": "The Race Condition",
+      "subtitle": "Two servers modifying identical data at once",
+      "explain": "In a distributed system, multiple instances of a service run on different machines. If two instances read and update the same database record simultaneously, the last write overwrites the first, corrupting data.",
+      "points": [
+        "Multiple servers share state",
+        "Concurrent reads cause overwrites",
+        "Local mutexes do not cross servers"
+      ],
+      "examples": [
+        "Double charging a card",
+        "Inventory overselling"
+      ]
+    },
+    {
+      "heading": "Distributed Locks",
+      "subtitle": "Exclusive access for distributed services",
+      "explain": "A distributed lock is an external coordination mechanism that ensures only one process across any server can access a specific resource at a time. If another server holds the lock, incoming requests must wait or fail.",
+      "points": [
+        "Stored in a shared external service",
+        "Grants exclusive write access",
+        "Requires a unique lock identifier"
+      ],
+      "flow": [
+        "Request Lock",
+        "Check Status",
+        "Acquire Lock",
+        "Execute Task"
+      ],
+      "examples": [
+        "Redis Redlock",
+        "ZooKeeper locks"
+      ]
+    },
+    {
+      "heading": "Lease Expiration",
+      "subtitle": "Preventing deadlocks when servers crash",
+      "explain": "What happens if a server acquires a lock and immediately crashes before releasing it? Distributed locks use TTL leases so the lock automatically expires after a set time, letting other servers proceed.",
+      "points": [
+        "TTL prevents permanent lockouts",
+        "Crashed servers release locks",
+        "Requires safe timeout tuning"
+      ],
+      "examples": [
+        "Auto-release after 5s",
+        "Heartbeat renewal"
+      ]
+    },
+    {
+      "heading": "Fencing Tokens",
+      "subtitle": "Guarding against delayed network packets",
+      "explain": "A paused server might think it still holds a valid lock while the lock has expired and been given to someone else. Fencing tokens provide an incrementing number with each write so databases reject stale updates.",
+      "points": [
+        "Monotonically increasing counter",
+        "Stale requests get rejected",
+        "Ensures absolute safety"
+      ],
+      "examples": [
+        "Token value 12",
+        "Token value 13"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our flash sale service processed 500 orders for the last remaining concert ticket, causing massive negative inventory.",
+    "problem": "Multiple payment worker nodes checked the stock level concurrently before any single node could decrement it in the database.",
+    "fix": "We wrapped the checkout critical section in a Redis-backed distributed lock with a short TTL lease and fencing tokens.",
+    "takeaway": "Always use distributed locks for shared state across microservices."
+  },
+  "cta": "Have you ever run into race conditions across microservices, and how did you solve them?",
+  "tags": [
+    "systemdesign",
+    "backend",
+    "architecture"
+  ],
+  "series": "System Design",
+  "part": 40
+}
