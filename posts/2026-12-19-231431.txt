@@ -1,0 +1,20 @@
+Chandy-Lamport Algorithm Explained
+📚 Part 41 of our System Design series
+
+Learn how distributed systems take accurate snapshots of global state without pausing active operations, keeping coordination invisible.
+
+In this post, you'll learn:
+✅ The Global Snapshot
+✅ Marker Messages
+✅ Recording State
+✅ Propagation
+✅ A real-world scenario
+
+Have you ever had to debug a distributed race condition in production?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 42.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #distributed #architecture #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

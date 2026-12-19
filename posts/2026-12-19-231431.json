@@ -1,0 +1,77 @@
+{
+  "topic": "System Design #41",
+  "title": "Chandy-Lamport Algorithm Explained",
+  "intro": "Learn how distributed systems take accurate snapshots of global state without pausing active operations, keeping coordination invisible.",
+  "slides": [
+    {
+      "heading": "The Global Snapshot",
+      "subtitle": "Capturing state across many independent nodes",
+      "explain": "In a distributed system, nodes lack a shared clock. Taking a global snapshot means recording the state of every node and every transit message at a consistent logical point in time.",
+      "points": [
+        "Nodes lack a synchronized global clock",
+        "Must record node and channel states",
+        "Essential for backups and debugging"
+      ],
+      "examples": [
+        "System state backup",
+        "Deadlock detection"
+      ]
+    },
+    {
+      "heading": "Marker Messages",
+      "subtitle": "The mechanism that coordinates the snapshot",
+      "explain": "Instead of freezing the entire system, the algorithm sends special marker messages along communication channels. These markers act as dividing lines between pre-snapshot and post-snapshot traffic.",
+      "points": [
+        "Special messages sent over channels",
+        "Divides messages into two epochs",
+        "Does not require stopping system work"
+      ],
+      "examples": [
+        "Marker frame protocol",
+        "Epoch boundary marker"
+      ]
+    },
+    {
+      "heading": "Recording State",
+      "subtitle": "How each node saves its local snapshot",
+      "explain": "When a node receives its first marker, it saves its own internal state and starts recording all incoming messages on other channels until a marker arrives on those respective channels too.",
+      "points": [
+        "Node saves internal variables",
+        "Channel recording begins on arrival",
+        "Stops recording when channel marker hits"
+      ],
+      "examples": [
+        "Local memory dump",
+        "Channel buffer log"
+      ]
+    },
+    {
+      "heading": "Propagation",
+      "subtitle": "Spreading the snapshot across the network",
+      "explain": "After recording its local state, the node forwards the marker message out through all its outgoing channels, ensuring every connected peer eventually triggers its own snapshot process.",
+      "points": [
+        "Marker sent to all outgoing links",
+        "Ensures cascade through the graph",
+        "Finishes when all nodes participate"
+      ],
+      "examples": [
+        "Cascade broadcast",
+        "Peer notification"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our distributed banking system tried to audit account balances, but stopping transactions for a global backup caused unacceptable downtime.",
+    "problem": "Without a consistent snapshot algorithm, a naive backup read states at different times, missing money currently in transit between accounts.",
+    "fix": "We implemented the Chandy-Lamport algorithm using marker messages to capture node and channel states asynchronously without halting traffic.",
+    "takeaway": "Take global snapshots asynchronously using markers to avoid downtime."
+  },
+  "cta": "Have you ever had to debug a distributed race condition in production?",
+  "tags": [
+    "systemdesign",
+    "distributed",
+    "architecture"
+  ],
+  "series": "System Design",
+  "part": 41
+}
