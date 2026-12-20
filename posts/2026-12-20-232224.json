@@ -1,0 +1,90 @@
+{
+  "topic": "System Design #42",
+  "title": "Vector Clocks Explained Simply",
+  "intro": "In distributed systems, keeping track of causal order without a central clock is hard. Here is how vector clocks help us track history across nodes.",
+  "slides": [
+    {
+      "heading": "The Clock Problem",
+      "subtitle": "Why physical time fails in distributed systems",
+      "explain": "Different servers have different system clocks that drift apart. Relying on timestamps to order events across machines leads to race conditions and lost updates.",
+      "points": [
+        "Server clocks always drift",
+        "Network delay distorts order",
+        "Timestamps cannot prove causality"
+      ],
+      "examples": [
+        "Clock drift",
+        "NTP skew"
+      ]
+    },
+    {
+      "heading": "What is Causality?",
+      "subtitle": "Tracking what happened before what",
+      "explain": "Instead of asking what time it was, distributed systems ask which event caused another. If Event B happens after seeing Event A, A causally precedes B.",
+      "points": [
+        "Focus on cause and effect",
+        "Independent events are concurrent",
+        "Establishes a logical timeline"
+      ],
+      "examples": [
+        "Reply follows comment",
+        "Edit follows creation"
+      ]
+    },
+    {
+      "heading": "Vector Clocks 101",
+      "subtitle": "An array of logical counters per node",
+      "explain": "A vector clock is an array of counters, one for each node in the system. Each time a node updates data, it increments its own counter in the vector.",
+      "points": [
+        "One counter per server",
+        "Updated on local events",
+        "Sent along with messages"
+      ],
+      "examples": [
+        "[NodeA: 2, NodeB: 1]"
+      ]
+    },
+    {
+      "heading": "Merging Vectors",
+      "subtitle": "Combining history during replication",
+      "explain": "When two nodes sync data, they compare their vector clocks. If one vector strictly dominates the other, it represents the newer state. If neither dominates, a conflict occurs.",
+      "points": [
+        "Compare each server counter",
+        "Higher vector wins",
+        "Divergent vectors mean conflict"
+      ],
+      "examples": [
+        "Vector comparison",
+        "Conflict detection"
+      ]
+    },
+    {
+      "heading": "Handling Conflicts",
+      "subtitle": "Resolving concurrent updates safely",
+      "explain": "When vector clocks detect concurrent edits, the system cannot automatically choose the winner. It passes both versions to the application or user for resolution.",
+      "points": [
+        "Detects concurrent writes",
+        "Prevents silent data loss",
+        "Delegates business resolution"
+      ],
+      "examples": [
+        "Shopping cart merge",
+        "Git merge conflict"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Two users edited a profile setting simultaneously on different edge servers, and the database blindly accepted the second write.",
+    "problem": "The first user's update was completely overwritten and lost without any error being thrown by the system.",
+    "fix": "By attaching vector clocks to the record, the system detects concurrent edits and preserves both states for resolution.",
+    "takeaway": "Vector clocks track causality and catch concurrent writes."
+  },
+  "cta": "Have you ever had to resolve concurrent edit conflicts in a distributed database?",
+  "tags": [
+    "systemdesign",
+    "distributedsystems",
+    "backend"
+  ],
+  "series": "System Design",
+  "part": 42
+}

@@ -1,0 +1,21 @@
+Vector Clocks Explained Simply
+📚 Part 42 of our System Design series
+
+In distributed systems, keeping track of causal order without a central clock is hard. Here is how vector clocks help us track history across nodes.
+
+In this post, you'll learn:
+✅ The Clock Problem
+✅ What is Causality?
+✅ Vector Clocks 101
+✅ Merging Vectors
+✅ Handling Conflicts
+✅ A real-world scenario
+
+Have you ever had to resolve concurrent edit conflicts in a distributed database?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 43.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #distributedsystems #backend #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
