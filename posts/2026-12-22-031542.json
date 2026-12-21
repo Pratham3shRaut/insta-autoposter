@@ -1,0 +1,92 @@
+{
+  "topic": "System Design #43",
+  "title": "Idempotent Consumers Explained Simply",
+  "intro": "In distributed systems, network retries can deliver the exact same message twice. Here is how idempotent consumers protect your database from duplicate writes.",
+  "slides": [
+    {
+      "heading": "The Retry Problem",
+      "subtitle": "Why messages arrive more than once",
+      "explain": "Network timeouts cause message queues to resend events. If your service processes the same charge event twice, customers get billed twice.",
+      "points": [
+        "Network timeouts force retries",
+        "At-least-once delivery is standard",
+        "Duplicate events cause data corruption"
+      ],
+      "flow": [
+        "Producer",
+        "Message Queue",
+        "Consumer (Retried)"
+      ],
+      "examples": [
+        "Duplicate payment",
+        "Double shipment"
+      ]
+    },
+    {
+      "heading": "What Is Idempotency?",
+      "subtitle": "Executing an operation multiple times safely",
+      "explain": "An operation is idempotent if applying it once gives the same result as applying it ten times. Processing a unique payment ID twice should only create one charge.",
+      "points": [
+        "Same input yields same state",
+        "Safe for arbitrary retries",
+        "Prevents side effect duplication"
+      ],
+      "flow": [
+        "Request 1",
+        "Process",
+        "State Changed"
+      ],
+      "examples": [
+        "Setting a status field",
+        "Deleting by ID"
+      ]
+    },
+    {
+      "heading": "Deduplication Table",
+      "subtitle": "Tracking processed unique identifiers",
+      "explain": "The consumer checks incoming message IDs against a database table of processed IDs. If the ID exists, the message is acknowledged and skipped entirely.",
+      "points": [
+        "Every event needs a unique ID",
+        "Check table before processing",
+        "Store ID in same transaction"
+      ],
+      "flow": [
+        "Check ID",
+        "Exists?",
+        "Process or Skip"
+      ],
+      "examples": [
+        "UUID tracking table",
+        "Redis processed keys"
+      ]
+    },
+    {
+      "heading": "Natural Idempotency",
+      "subtitle": "Designing operations to be inherently safe",
+      "explain": "Instead of incrementing a balance, set the balance to an absolute value. Instead of appending an order item, replace the entire array with the correct state.",
+      "points": [
+        "Use absolute state updates",
+        "Avoid increment or decrement",
+        "Design schema for safety"
+      ],
+      "examples": [
+        "UPDATE vs INSERT",
+        "PUT vs POST requests"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our payment service processed a webhook retry and charged a customer's credit card twice for the exact same order.",
+    "problem": "Without tracking unique event IDs, the system treated the retried webhook as a brand new purchase request.",
+    "fix": "We added a deduplication check using the event UUID in Redis before hitting the payment gateway.",
+    "takeaway": "Always design message consumers to handle duplicate deliveries safely."
+  },
+  "cta": "How do you handle message deduplication in your event queues?",
+  "tags": [
+    "systemdesign",
+    "backend",
+    "architecture"
+  ],
+  "series": "System Design",
+  "part": 43
+}
