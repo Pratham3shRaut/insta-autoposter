@@ -1,0 +1,20 @@
+Split-Brain Problem
+📚 Part 44 of our System Design series
+
+When network partitions isolate parts of a cluster, multiple nodes might claim leadership, leading to data corruption. Here is how distributed systems handle the split-brain dilemma.
+
+In this post, you'll learn:
+✅ The Split-Brain
+✅ Quorum Voting
+✅ Fencing Tokens
+✅ STONITH
+✅ A real-world scenario
+
+Have you ever debugged a data corruption bug caused by a network partition?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 45.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #architecture #distributed #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

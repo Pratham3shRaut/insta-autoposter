@@ -1,0 +1,92 @@
+{
+  "topic": "System Design #44",
+  "title": "Split-Brain Problem",
+  "intro": "When network partitions isolate parts of a cluster, multiple nodes might claim leadership, leading to data corruption. Here is how distributed systems handle the split-brain dilemma.",
+  "slides": [
+    {
+      "heading": "The Split-Brain",
+      "subtitle": "When a network partition splits a cluster in two",
+      "explain": "A split-brain happens when a network failure divides a cluster into isolated groups. If both groups lose contact with each other, each side may incorrectly assume the other has died and elect its own leader.",
+      "points": [
+        "Network cable cuts or switch failures",
+        "Two active primary nodes emerge",
+        "Conflicting writes corrupt shared state"
+      ],
+      "flow": [
+        "Cluster A",
+        "Partition",
+        "Cluster B"
+      ],
+      "examples": [
+        "Server room power cut",
+        "Switch failure"
+      ]
+    },
+    {
+      "heading": "Quorum Voting",
+      "subtitle": "Requiring a strict majority of nodes to agree",
+      "explain": "To prevent dual leaders, systems use a quorum rule where a node must communicate with a strict majority of the total nodes to make decisions. Since only one partition can hold a majority, split-brain is avoided.",
+      "points": [
+        "Formula: (N / 2) + 1 nodes needed",
+        "Minority partition steps down",
+        "Prevents conflicting decisions"
+      ],
+      "flow": [
+        "Node Count: 5",
+        "Quorum: 3",
+        "Majority Wins"
+      ],
+      "examples": [
+        "Raft consensus group",
+        "ZooKeeper ensemble"
+      ]
+    },
+    {
+      "heading": "Fencing Tokens",
+      "subtitle": "Monotonically increasing IDs block stale leaders",
+      "explain": "Even with quorums, a slow or delayed leader might still think it is active. Fencing issues a monotonically increasing token with each lock or write, allowing storage layers to reject writes from stale leaders.",
+      "points": [
+        "Tokens increment with each election",
+        "Storage checks token validity",
+        "Stale requests are dropped"
+      ],
+      "flow": [
+        "Old Leader (v1)",
+        "Blocked",
+        "New Leader (v2)"
+      ],
+      "examples": [
+        "ZooKeeper zxid",
+        "Epoch numbers"
+      ]
+    },
+    {
+      "heading": "STONITH",
+      "subtitle": "Shoot The Other Node In The Head",
+      "explain": "STONITH is a fail-safe mechanism where a healthy partition physically or programmatically powers down the isolated node. This guarantees the rogue node cannot process traffic or corrupt data while partitioned.",
+      "points": [
+        "Hard power off via IPMI or PDU",
+        "Ensures total node silence",
+        "Removes ambiguity of node state"
+      ],
+      "examples": [
+        "Remote power switch",
+        "Kernel panic trigger"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our database cluster experienced a transient network blip, isolating two nodes from the primary database cluster.",
+    "problem": "Both isolated nodes elected themselves as primary, accepting conflicting writes that permanently corrupted user accounts.",
+    "fix": "We enabled quorum-based voting and implemented fencing tokens to reject writes from any node lacking a majority.",
+    "takeaway": "Always require a quorum majority to elect leaders."
+  },
+  "cta": "Have you ever debugged a data corruption bug caused by a network partition?",
+  "tags": [
+    "systemdesign",
+    "architecture",
+    "distributed"
+  ],
+  "series": "System Design",
+  "part": 44
+}
