@@ -1,6 +1,6 @@
 {
   "next_index": 17,
-  "last_published_date": "2026-12-22",
+  "last_published_date": "2026-12-23",
   "history": [
     {
       "date": "2026-10-14",
@@ -604,6 +604,14 @@
       "kind": "carousel",
       "series": "System Design",
       "part": 43
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Split-Brain Problem",
+      "media_id": "18113200205344009",
+      "kind": "carousel",
+      "series": "System Design",
+      "part": 44
     }
   ]
 }
