@@ -1,0 +1,82 @@
+{
+  "topic": "System Design #45",
+  "title": "Heartbeat Monitors Explained",
+  "intro": "In distributed systems, knowing if a node is alive is critical. Heartbeat monitors periodically check node health to catch failures fast.",
+  "slides": [
+    {
+      "heading": "What is a Heartbeat?",
+      "subtitle": "A periodic signal sent to prove a node is healthy.",
+      "explain": "Nodes constantly send a small ping message to a central monitor or coordinator at fixed intervals. If the monitor stops receiving these pings, it assumes the node crashed.",
+      "points": [
+        "Sent at regular intervals like every 1 second",
+        "Contains basic health and load metrics",
+        "Missing heartbeats trigger failure alerts"
+      ],
+      "flow": [
+        "Node",
+        "Ping",
+        "Monitor"
+      ],
+      "examples": [
+        "TCP Keepalive",
+        "Kubernetes liveness probe"
+      ]
+    },
+    {
+      "heading": "Pull vs Push",
+      "subtitle": "Two ways to collect health signals.",
+      "explain": "In the push model, nodes actively send heartbeats to the monitor. In the pull model, the monitor actively requests health status from each node. Push is common for large clusters to reduce monitor bottleneck.",
+      "points": [
+        "Push: nodes initiate the network call",
+        "Pull: monitor polls nodes on a schedule",
+        "Choose based on cluster scale"
+      ],
+      "examples": [
+        "Prometheus scraping",
+        "Agent-based reporting"
+      ]
+    },
+    {
+      "heading": "Handling False Alarms",
+      "subtitle": "Network drops should not trigger instant panic.",
+      "explain": "A temporary network glitch can drop a heartbeat message even if the server is healthy. Systems use a threshold rule, requiring multiple missed heartbeats before marking a node as truly dead.",
+      "points": [
+        "Allow a grace period of 3 missed pings",
+        "Prevents unnecessary failover storms",
+        "Balances speed with stability"
+      ],
+      "examples": [
+        "Timeout thresholds",
+        "Retry windows"
+      ]
+    },
+    {
+      "heading": "The Split-Brain Trap",
+      "subtitle": "When a slow network mimics a dead node.",
+      "explain": "If a healthy node is just experiencing extreme garbage collection pause or network lag, it stops sending heartbeats. The monitor might declare it dead while it is still happily processing requests.",
+      "points": [
+        "Garbage collection pauses look like crashes",
+        "Can lead to duplicate active leaders",
+        "Mitigated by fencing tokens"
+      ],
+      "examples": [
+        "GC pause lag",
+        "Stale heartbeats"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our microservices cluster kept prematurely restarting healthy database pods during minor network congestion spikes.",
+    "problem": "The heartbeat timeout was set too aggressively to 500ms with zero missed-pulse tolerance, causing cascading failover storms.",
+    "fix": "We added a threshold requiring three consecutive missed heartbeats and added CPU load metrics into the health payload.",
+    "takeaway": "Add grace periods to heartbeats to prevent false failure alarms."
+  },
+  "cta": "How does your team handle server health checks in production?",
+  "tags": [
+    "systemdesign",
+    "backend",
+    "reliability"
+  ],
+  "series": "System Design",
+  "part": 45
+}

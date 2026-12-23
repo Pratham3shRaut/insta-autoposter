@@ -1,0 +1,20 @@
+Heartbeat Monitors Explained
+📚 Part 45 of our System Design series
+
+In distributed systems, knowing if a node is alive is critical. Heartbeat monitors periodically check node health to catch failures fast.
+
+In this post, you'll learn:
+✅ What is a Heartbeat?
+✅ Pull vs Push
+✅ Handling False Alarms
+✅ The Split-Brain Trap
+✅ A real-world scenario
+
+How does your team handle server health checks in production?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 46.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #backend #reliability #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
