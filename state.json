@@ -1,6 +1,6 @@
 {
   "next_index": 17,
-  "last_published_date": "2026-12-23",
+  "last_published_date": "2026-12-24",
   "history": [
     {
       "date": "2026-10-14",
@@ -612,6 +612,14 @@
       "kind": "carousel",
       "series": "System Design",
       "part": 44
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Heartbeat Monitors Explained",
+      "media_id": "17949144252385384",
+      "kind": "carousel",
+      "series": "System Design",
+      "part": 45
     }
   ]
 }
