@@ -1,0 +1,21 @@
+Tombstones Explained Simply
+📚 Part 46 of our System Design series
+
+In distributed databases and caches, deleting data is harder than just removing it. Learn how tombstones safely mark deleted records.
+
+In this post, you'll learn:
+✅ The Deletion Problem
+✅ What Is a Tombstone?
+✅ Read Repair & Gossip
+✅ Compraction & Cleanup
+✅ Tombstone Overload
+✅ A real-world scenario
+
+Have you ever encountered zombie data coming back to life in a distributed database?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 47.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #databases #backend #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

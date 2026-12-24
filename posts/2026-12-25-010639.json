@@ -1,0 +1,116 @@
+{
+  "topic": "System Design #46",
+  "title": "Tombstones Explained Simply",
+  "intro": "In distributed databases and caches, deleting data is harder than just removing it. Learn how tombstones safely mark deleted records.",
+  "slides": [
+    {
+      "heading": "The Deletion Problem",
+      "subtitle": "Why deleting data in distributed systems is complex.",
+      "explain": "When you delete a row in a distributed database, nodes might not update at the exact same time. If one node is offline, a standard delete can cause old data to reappear during replication.",
+      "points": [
+        "Nodes can be temporarily offline",
+        "Updates travel asynchronously",
+        "Old data can accidentally resurrect"
+      ],
+      "flow": [
+        "Delete Request",
+        "Node Offline",
+        "Data Resurrects"
+      ],
+      "examples": [
+        "Cassandra deletes",
+        "CRDT removals"
+      ]
+    },
+    {
+      "heading": "What Is a Tombstone?",
+      "subtitle": "Marking a record as dead instead of erasing it.",
+      "explain": "A tombstone is a special marker written when data is deleted. Instead of vanishing, the record gets a timestamp indicating it is dead, preventing old versions from overwriting it later.",
+      "points": [
+        "Stores a deletion timestamp",
+        "Acts as a placeholder",
+        "Blocks old data updates"
+      ],
+      "flow": [
+        "Row Data",
+        "Add Tombstone",
+        "Marked Deleted"
+      ],
+      "examples": [
+        "Deletion markers",
+        "Versioned records"
+      ]
+    },
+    {
+      "heading": "Read Repair & Gossip",
+      "subtitle": "Spreading the word that a record is gone.",
+      "explain": "When a node encounters a tombstone during a read, it realizes the data was deleted. It then tells any outdated nodes to catch up and respect the deletion.",
+      "points": [
+        "Notifies outdated nodes",
+        "Aligns cluster state",
+        "Prevents zombie data"
+      ],
+      "flow": [
+        "Read Data",
+        "Find Tombstone",
+        "Update Peer"
+      ],
+      "examples": [
+        "Cluster gossip",
+        "Read repair step"
+      ]
+    },
+    {
+      "heading": "Compraction & Cleanup",
+      "subtitle": "Removing tombstones permanently later.",
+      "explain": "Tombstones take up valuable disk space. Once enough time has passed and all nodes have received the deletion, a background process removes the tombstones safely.",
+      "points": [
+        "Frees up disk storage",
+        "Requires a safety delay",
+        "Runs in background"
+      ],
+      "flow": [
+        "Wait GC Grace",
+        "Run Compaction",
+        "Space Reclaimed"
+      ],
+      "examples": [
+        "GC grace seconds",
+        "SSTable compaction"
+      ]
+    },
+    {
+      "heading": "Tombstone Overload",
+      "subtitle": "When too many deletes slow down your reads.",
+      "explain": "If an application issues millions of deletes without compaction, databases must scan countless tombstones during reads, leading to severe performance degradation and timeouts.",
+      "points": [
+        "Scans slow down queries",
+        "Can cause node timeouts",
+        "Requires tuning cleanup"
+      ],
+      "flow": [
+        "Many Deletes",
+        "Heavy Scanning",
+        "Read Timeout"
+      ],
+      "examples": [
+        "Read timeouts",
+        "High CPU usage"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "A user deleted their profile, but a few hours later, the old profile data reappeared out of nowhere.",
+    "problem": "An offline replica missed the delete command, and standard replication resurrected the stale data from another node.",
+    "fix": "Implemented tombstone markers with proper compaction intervals to ensure deletions propagate reliably across all replicas.",
+    "takeaway": "Tombstones prevent deleted data from accidentally resurrecting."
+  },
+  "cta": "Have you ever encountered zombie data coming back to life in a distributed database?",
+  "tags": [
+    "systemdesign",
+    "databases",
+    "backend"
+  ],
+  "series": "System Design",
+  "part": 46
+}
