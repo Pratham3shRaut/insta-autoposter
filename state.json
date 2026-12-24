@@ -1,6 +1,6 @@
 {
   "next_index": 17,
-  "last_published_date": "2026-12-24",
+  "last_published_date": "2026-12-25",
   "history": [
     {
       "date": "2026-10-14",
@@ -620,6 +620,14 @@
       "kind": "carousel",
       "series": "System Design",
       "part": 45
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Tombstones Explained Simply",
+      "media_id": "17999587668074268",
+      "kind": "carousel",
+      "series": "System Design",
+      "part": 46
     }
   ]
 }
