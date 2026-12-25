@@ -1,0 +1,101 @@
+{
+  "topic": "System Design #47",
+  "title": "Bloom Filters Explained",
+  "intro": "Ever wonder how databases quickly check if an item definitely doesn't exist before checking disk? Discover Bloom Filters, a memory-efficient probabilistic data structure.",
+  "slides": [
+    {
+      "heading": "The Problem",
+      "subtitle": "Why exact lookups slow down large systems",
+      "explain": "Searching through millions of disk records for missing data kills performance. Traditional lookups require full database queries, wasting precious disk I/O.",
+      "points": [
+        "Disk reads are painfully slow",
+        "Many requests check non-existent keys",
+        "Database load spikes unnecessarily"
+      ],
+      "examples": [
+        "Checking bad usernames",
+        "Expired cache keys"
+      ]
+    },
+    {
+      "heading": "What is a Bloom Filter?",
+      "subtitle": "A space-efficient probabilistic set",
+      "explain": "A Bloom filter is a bit array that tells you whether an element is definitely not in a set, or probably in the set. It trades absolute certainty for extreme speed and tiny memory use.",
+      "points": [
+        "Uses a bit array initialized to zeros",
+        "Employs multiple hash functions",
+        "Zero false negatives allowed"
+      ],
+      "examples": [
+        "Bit array of size m",
+        "k hash functions"
+      ]
+    },
+    {
+      "heading": "How Insertion Works",
+      "subtitle": "Mapping data to bits",
+      "explain": "When you add an item, you run it through several different hash functions. Each hash yields an index in the bit array, and you flip those specific bits from zero to one.",
+      "points": [
+        "Pass item through hash functions",
+        "Calculate array indices",
+        "Set target bits to 1"
+      ],
+      "flow": [
+        "Input Item",
+        "Hash Functions",
+        "Bit Indices",
+        "Set Bits to 1"
+      ],
+      "examples": [
+        "Inserting user_123"
+      ]
+    },
+    {
+      "heading": "How Queries Work",
+      "subtitle": "Checking for existence",
+      "explain": "To check if an item exists, you hash it again and check the bits at those indices. If any bit is zero, the item is definitely absent. If all bits are one, it is probably present.",
+      "points": [
+        "Hash the query item",
+        "Check bits at calculated indices",
+        "Any 0 means definitely absent"
+      ],
+      "flow": [
+        "Query Item",
+        "Hash Functions",
+        "Check Bits",
+        "Pass or Fail"
+      ],
+      "examples": [
+        "Cache lookup check"
+      ]
+    },
+    {
+      "heading": "False Positives",
+      "subtitle": "The trade-off for speed and space",
+      "explain": "Sometimes all required bits are flipped to one by other items by coincidence. This creates a false positive, making the filter think an item exists when it actually does not.",
+      "points": [
+        "False negatives are impossible",
+        "False positives can happen",
+        "Tuned via array size and hash count"
+      ],
+      "examples": [
+        "1% false positive rate",
+        "Extra disk check resolves it"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Your user profile service receives millions of lookups daily for usernames that do not exist, causing massive database CPU spikes.",
+    "problem": "Every single invalid username query falls through to the primary database, forcing expensive disk lookups for missing records.",
+    "fix": "Place a Bloom filter in front of the database containing all valid usernames. Instantly reject missing keys in memory without touching disk.",
+    "takeaway": "Use Bloom filters to skip expensive disk lookups for missing data."
+  },
+  "cta": "Have you ever used probabilistic data structures in your backend architecture?",
+  "tags": [
+    "systemdesign",
+    "backend",
+    "databases"
+  ],
+  "series": "System Design",
+  "part": 47
+}

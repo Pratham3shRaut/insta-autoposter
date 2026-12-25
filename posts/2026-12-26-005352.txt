@@ -1,0 +1,21 @@
+Bloom Filters Explained
+📚 Part 47 of our System Design series
+
+Ever wonder how databases quickly check if an item definitely doesn't exist before checking disk? Discover Bloom Filters, a memory-efficient probabilistic data structure.
+
+In this post, you'll learn:
+✅ The Problem
+✅ What is a Bloom Filter?
+✅ How Insertion Works
+✅ How Queries Work
+✅ False Positives
+✅ A real-world scenario
+
+Have you ever used probabilistic data structures in your backend architecture?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 48.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #backend #databases #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
