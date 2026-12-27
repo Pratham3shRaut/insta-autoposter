@@ -1,0 +1,97 @@
+{
+  "topic": "System Design #48",
+  "title": "Consistent Hashing Explained",
+  "intro": "In Part 48 of our System Design series, we explore consistent hashing—the clever algorithm that prevents massive cache misses when servers scale.",
+  "slides": [
+    {
+      "heading": "The Naive Problem",
+      "subtitle": "Why standard modulo hashing breaks when adding servers",
+      "explain": "Traditional hashing uses modulo arithmetic to map keys to servers, usually hashing the key and dividing by total servers. When a server crashes or joins, the total count changes. This shifts almost every single key to a new location, ruining caches.",
+      "points": [
+        "Uses formula: hash(key) % N",
+        "Adding a server changes N",
+        "Almost all keys get remapped"
+      ],
+      "flow": [
+        "Hash Key",
+        "Modulo N",
+        "Server ID"
+      ],
+      "examples": [
+        "hash(user) % 4",
+        "Cache stampede"
+      ]
+    },
+    {
+      "heading": "The Ring Topology",
+      "subtitle": "Arranging servers and keys on a circular space",
+      "explain": "Consistent hashing maps both servers and data keys onto an abstract circular ring with a fixed numeric range. To find where a key lives, you walk clockwise around the ring until you hit the first server node you encounter.",
+      "points": [
+        "Ring range usually 0 to 2^32 - 1",
+        "Servers placed by hashing their IP",
+        "Keys map to the next server clockwise"
+      ],
+      "flow": [
+        "Hash Ring",
+        "Place Servers",
+        "Walk Clockwise"
+      ],
+      "examples": [
+        "Hash ring",
+        "Clockwise lookup"
+      ]
+    },
+    {
+      "heading": "Adding & Removing",
+      "subtitle": "Minimizing data movement during cluster changes",
+      "explain": "When a new server joins the ring, it only takes over a fraction of keys from its immediate clockwise neighbor. All other servers and keys remain completely unaffected, dropping remapping from 100 percent to a tiny fraction.",
+      "points": [
+        "Only adjacent keys move",
+        "Zero impact on other nodes",
+        "Prevents sudden cache collapse"
+      ],
+      "flow": [
+        "Add Node",
+        "Split Segment",
+        "Migrate Subset"
+      ],
+      "examples": [
+        "Scale out cluster",
+        "Zero downtime"
+      ]
+    },
+    {
+      "heading": "Virtual Nodes",
+      "subtitle": "Solving the hot-spot and uneven distribution problem",
+      "explain": "Randomly placing a few physical servers on a ring often leads to uneven data loads. To fix this, each physical server is represented by multiple virtual nodes spread across the ring, balancing traffic evenly.",
+      "points": [
+        "One physical server gets many tokens",
+        "Spreads load uniformly",
+        "Prevents hot spots"
+      ],
+      "flow": [
+        "Physical Node",
+        "Assign Tokens",
+        "Virtual Spread"
+      ],
+      "examples": [
+        "vNodes",
+        "Load balancing"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our cache cluster scaled from 4 to 5 servers, causing modulo math to instantly remap 80 percent of cached user sessions.",
+    "problem": "Every incoming request missed the cache, flooding our primary database with read traffic and causing an outage.",
+    "fix": "We migrated the cluster architecture to consistent hashing, ensuring only 20 percent of keys moved when scaling capacity.",
+    "takeaway": "Consistent hashing keeps distributed caches stable during scaling."
+  },
+  "cta": "Have you ever had a cache stampede take down your backend services?",
+  "tags": [
+    "systemdesign",
+    "architecture",
+    "backend"
+  ],
+  "series": "System Design",
+  "part": 48
+}

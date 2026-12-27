@@ -1,0 +1,20 @@
+Consistent Hashing Explained
+📚 Part 48 of our System Design series
+
+In Part 48 of our System Design series, we explore consistent hashing—the clever algorithm that prevents massive cache misses when servers scale.
+
+In this post, you'll learn:
+✅ The Naive Problem
+✅ The Ring Topology
+✅ Adding & Removing
+✅ Virtual Nodes
+✅ A real-world scenario
+
+Have you ever had a cache stampede take down your backend services?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 49.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #architecture #backend #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
