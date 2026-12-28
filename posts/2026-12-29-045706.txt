@@ -1,0 +1,21 @@
+Compaction Explained Simply
+📚 Part 49 of our System Design series
+
+Discover how LSM-tree compaction reclaims disk space and keeps database reads fast in high-throughput distributed systems.
+
+In this post, you'll learn:
+✅ The LSM-Tree Write
+✅ The Problem: Files
+✅ What Is Compaction?
+✅ Read Amplification
+✅ Strategies
+✅ A real-world scenario
+
+How does your database handle background maintenance tasks?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 50.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #databases #backend #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

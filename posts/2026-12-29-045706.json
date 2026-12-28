@@ -1,0 +1,101 @@
+{
+  "topic": "System Design #49",
+  "title": "Compaction Explained Simply",
+  "intro": "Discover how LSM-tree compaction reclaims disk space and keeps database reads fast in high-throughput distributed systems.",
+  "slides": [
+    {
+      "heading": "The LSM-Tree Write",
+      "subtitle": "Fast writes with append-only logs",
+      "explain": "Write-heavy databases use Log-Structured Merge-trees. Instead of updating disk records in place, new writes are appended to an active memory table and a disk file. This makes incoming writes lightning fast.",
+      "points": [
+        "Avoids random disk seeks",
+        "Writes append to disk sequentially",
+        "Memory buffers catch recent data"
+      ],
+      "flow": [
+        "Client Write",
+        "Memory Table",
+        "Disk File"
+      ],
+      "examples": [
+        "Cassandra Writes",
+        "RocksDB"
+      ]
+    },
+    {
+      "heading": "The Problem: Files",
+      "subtitle": "Accumulating too many sorted files",
+      "explain": "As memory tables fill up, they flush to disk as immutable sorted string tables. Over time, updates and deletes create thousands of overlapping files containing old versions of keys, wasting storage.",
+      "points": [
+        "Files become immutable",
+        "Updates duplicate keys",
+        "Deletes leave markers"
+      ],
+      "examples": [
+        "SSTables",
+        "Disk Bloat"
+      ]
+    },
+    {
+      "heading": "What Is Compaction?",
+      "subtitle": "Merging files to clean up space",
+      "explain": "Compaction is the background process of reading multiple sorted data files, merging their keys, discarding outdated versions or deleted tombstones, and writing out a clean, single sorted file.",
+      "points": [
+        "Merges sorted runs",
+        "Removes old records",
+        "Reclaims disk space"
+      ],
+      "flow": [
+        "Old Files",
+        "Merge Engine",
+        "Clean File"
+      ],
+      "examples": [
+        "Background Merge",
+        "Space Reclaim"
+      ]
+    },
+    {
+      "heading": "Read Amplification",
+      "subtitle": "Checking multiple files for a key",
+      "explain": "Because data is spread across many sorted files, a single read query might need to check numerous files before finding the latest key version. Compaction reduces this overhead by shrinking file counts.",
+      "points": [
+        "Scans multiple files",
+        "Slows down read queries",
+        "Mitigated by compaction"
+      ],
+      "examples": [
+        "Key Lookup",
+        "File Merging"
+      ]
+    },
+    {
+      "heading": "Strategies",
+      "subtitle": "Size-tiered vs Leveled compaction",
+      "explain": "Different engines use different strategies. Size-tiered compaction merges similarly sized files together, while leveled compaction organizes files into strict tiers with single key ranges per level.",
+      "points": [
+        "Size-tiered merges similar files",
+        "Leveled keeps strict ranges",
+        "Balances write and read costs"
+      ],
+      "examples": [
+        "Size-Tiered",
+        "Leveled"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our log-structured analytics database ran out of disk space despite steady user growth, and read queries slowed to a crawl.",
+    "problem": "Background compaction threads were disabled, causing thousands of overlapping SSTables to accumulate and bloat storage.",
+    "fix": "We re-enabled tiered compaction with proper CPU limits, which safely merged files, purged tombstones, and restored read speed.",
+    "takeaway": "Compaction keeps LSM-trees fast by cleaning up old data files."
+  },
+  "cta": "How does your database handle background maintenance tasks?",
+  "tags": [
+    "systemdesign",
+    "databases",
+    "backend"
+  ],
+  "series": "System Design",
+  "part": 49
+}
