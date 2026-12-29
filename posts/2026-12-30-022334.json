@@ -1,0 +1,82 @@
+{
+  "topic": "System Design #50",
+  "title": "Leaky Bucket Rate Limiting",
+  "intro": "Welcome back to Part 50 of our System Design series! Today we explore the Leaky Bucket algorithm to smooth out traffic spikes and protect backend services.",
+  "slides": [
+    {
+      "heading": "The Core Concept",
+      "subtitle": "Smoothing erratic traffic bursts into steady output",
+      "explain": "The Leaky Bucket algorithm processes incoming requests at a constant, fixed rate. When requests arrive faster than the processing limit, they collect in a queue or bucket until they overflow.",
+      "points": [
+        "Acts as a traffic buffer",
+        "Processes requests at fixed speed",
+        "Excess requests drop or queue"
+      ],
+      "examples": [
+        "API Gateways",
+        "Network shaping"
+      ]
+    },
+    {
+      "heading": "How It Works",
+      "subtitle": "Queue capacity and constant outflow",
+      "explain": "Picture a physical bucket with a small hole in the bottom. Water pours in at unpredictable speeds, but it leaks out at one steady speed. If you pour too fast, the bucket overflows.",
+      "points": [
+        "Incoming requests fill the bucket",
+        "Leak rate defines exit speed",
+        "Overflow means dropped traffic"
+      ],
+      "flow": [
+        "Burst Traffic",
+        "Bucket Queue",
+        "Steady Output"
+      ],
+      "examples": [
+        "FIFO queue",
+        "Message buffer"
+      ]
+    },
+    {
+      "heading": "Bucket vs Token",
+      "subtitle": "Leaky Bucket vs Token Bucket differences",
+      "explain": "While Token Bucket allows sudden bursts up to a maximum limit, Leaky Bucket enforces a strictly smoothed outflow rate. Leaky Bucket is ideal when downstream systems cannot handle any bursts.",
+      "points": [
+        "Token bucket permits bursts",
+        "Leaky bucket enforces steady flow",
+        "Choose based on consumer limits"
+      ],
+      "examples": [
+        "Video streaming",
+        "Payment gateways"
+      ]
+    },
+    {
+      "heading": "Pros and Cons",
+      "subtitle": "When to use and when to avoid",
+      "explain": "The main benefit is predictable resource utilization without downstream shock. The downside is that legitimate traffic can get delayed or dropped in the queue during heavy spikes.",
+      "points": [
+        "Prevents backend overload",
+        "Guarantees output rate",
+        "May delay urgent requests"
+      ],
+      "examples": [
+        "Batch processing",
+        "Email dispatchers"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our third-party SMS API provider suddenly throttled our app because our backend sent 5,000 requests the exact second a flash sale started.",
+    "problem": "Unmanaged traffic bursts completely overwhelmed the vendor endpoint, causing widespread message delivery failures for all users.",
+    "fix": "We implemented a Leaky Bucket queue in our backend to meter outbound requests and send them to the vendor at a steady, compliant rate.",
+    "takeaway": "Smooth traffic spikes with a Leaky Bucket to protect downstream APIs."
+  },
+  "cta": "Have you ever had an API integration fail due to sudden traffic spikes?",
+  "tags": [
+    "systemdesign",
+    "backend",
+    "architecture"
+  ],
+  "series": "System Design",
+  "part": 50
+}

@@ -1,0 +1,20 @@
+Leaky Bucket Rate Limiting
+📚 Part 50 of our System Design series
+
+Welcome back to Part 50 of our System Design series! Today we explore the Leaky Bucket algorithm to smooth out traffic spikes and protect backend services.
+
+In this post, you'll learn:
+✅ The Core Concept
+✅ How It Works
+✅ Bucket vs Token
+✅ Pros and Cons
+✅ A real-world scenario
+
+Have you ever had an API integration fail due to sudden traffic spikes?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 51.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #backend #architecture #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
