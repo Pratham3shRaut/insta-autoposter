@@ -1,0 +1,81 @@
+{
+  "topic": "System Design #51",
+  "title": "Data Locality Explained",
+  "intro": "Discover how keeping related data close together in memory or storage slashes latency and supercharges your system's performance.",
+  "slides": [
+    {
+      "heading": "What is Locality?",
+      "subtitle": "The physical proximity of data in hardware",
+      "explain": "Data locality refers to storing data physically close to where it is processed. Fetching data from a nearby cache or local disk is exponentially faster than crossing network boundaries or waiting on remote disk seeks.",
+      "points": [
+        "Minimizes travel distance for data",
+        "Reduces CPU wait times",
+        "Improves throughput drastically"
+      ],
+      "examples": [
+        "L1 Cache",
+        "Local NVMe",
+        "RAM"
+      ]
+    },
+    {
+      "heading": "Spatial vs Temporal",
+      "subtitle": "Two core principles of data access",
+      "explain": "Spatial locality means if you access a piece of data, nearby data will likely be accessed soon. Temporal locality means if you access data once, you will likely access that exact same data again soon.",
+      "points": [
+        "Spatial loads contiguous blocks",
+        "Temporal keeps hot items in cache",
+        "CPUs rely heavily on both"
+      ],
+      "examples": [
+        "Array iteration",
+        "Loop counters",
+        "Hot session keys"
+      ]
+    },
+    {
+      "heading": "CPU Caches",
+      "subtitle": "Why memory hierarchy matters",
+      "explain": "Main memory is actually far away from the CPU core in physical distance and clock cycles. CPU caches sit directly on the chip, keeping frequently used variables instantly available for lightning-fast execution.",
+      "points": [
+        "L1, L2, and L3 cache tiers",
+        "Misses cause expensive stalls",
+        "Structures dictate hit rates"
+      ],
+      "examples": [
+        "Struct of Arrays",
+        "CPU pipelines",
+        "Cache lines"
+      ]
+    },
+    {
+      "heading": "Distributed Systems",
+      "subtitle": "Scaling locality across servers",
+      "explain": "In distributed architectures, data locality means running computation on the exact node where the data lives. Instead of moving gigabytes of data across the network to a worker, you send the tiny worker code to the data.",
+      "points": [
+        "Compute follows the data",
+        "Saves network bandwidth",
+        "Prevents bottlenecks"
+      ],
+      "examples": [
+        "Hadoop MapReduce",
+        "Spark nodes",
+        "Edge computing"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our analytics worker node crawled across the network to pull massive raw logs every hour, maxing out our switch bandwidth.",
+    "problem": "Network congestion ground our data pipeline to a halt, causing delayed reports and expensive cloud egress charges.",
+    "fix": "We redesigned the architecture to execute compute tasks directly on the storage nodes, eliminating cross-network data transfers.",
+    "takeaway": "Move computation to the data, not the data to computation."
+  },
+  "cta": "Have you ever optimized a slow pipeline by rethinking where your data lives?",
+  "tags": [
+    "systemdesign",
+    "performance",
+    "architecture"
+  ],
+  "series": "System Design",
+  "part": 51
+}

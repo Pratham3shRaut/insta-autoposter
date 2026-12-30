@@ -1,0 +1,20 @@
+Data Locality Explained
+📚 Part 51 of our System Design series
+
+Discover how keeping related data close together in memory or storage slashes latency and supercharges your system's performance.
+
+In this post, you'll learn:
+✅ What is Locality?
+✅ Spatial vs Temporal
+✅ CPU Caches
+✅ Distributed Systems
+✅ A real-world scenario
+
+Have you ever optimized a slow pipeline by rethinking where your data lives?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 52.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #performance #architecture #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
