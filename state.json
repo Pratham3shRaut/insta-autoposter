@@ -1,6 +1,6 @@
 {
   "next_index": 17,
-  "last_published_date": "2026-12-31",
+  "last_published_date": "2027-01-01",
   "history": [
     {
       "date": "2026-10-14",
@@ -668,6 +668,14 @@
       "kind": "carousel",
       "series": "System Design",
       "part": 51
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Time-To-Live Explained",
+      "media_id": "18119376854177375",
+      "kind": "carousel",
+      "series": "System Design",
+      "part": 52
     }
   ]
 }
