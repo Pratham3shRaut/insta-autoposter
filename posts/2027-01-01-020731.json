@@ -1,0 +1,77 @@
+{
+  "topic": "System Design #52",
+  "title": "Time-To-Live Explained",
+  "intro": "Learn how Time-To-Live (TTL) automatically manages data expiration in caches, databases, and networks to keep systems clean.",
+  "slides": [
+    {
+      "heading": "What Is TTL?",
+      "subtitle": "An expiration timer attached to data items.",
+      "explain": "Time-To-Live is a mechanism that defines how long a piece of data should remain valid before it automatically expires and gets deleted.",
+      "points": [
+        "Prevents stale data retention",
+        "Automates cache invalidation",
+        "Saves valuable storage space"
+      ],
+      "examples": [
+        "Redis cache expiration",
+        "DNS record propagation"
+      ]
+    },
+    {
+      "heading": "TTL in Caching",
+      "subtitle": "Keeping fast memory fresh and lean.",
+      "explain": "In caching layers, TTL dictates when cached results become stale. Once the timer hits zero, the cache drops the key and forces a fresh database fetch.",
+      "points": [
+        "Balances speed and accuracy",
+        "Reduces memory overflow risks",
+        "Triggers fresh data fetches"
+      ],
+      "examples": [
+        "User session tokens",
+        "Product price caches"
+      ]
+    },
+    {
+      "heading": "TTL in Databases",
+      "subtitle": "Auto-deleting old operational logs.",
+      "explain": "Databases use TTL indexes to automatically purge temporary records like audit logs, chat histories, or session data without manual deletion queries.",
+      "points": [
+        "Automates data retention policies",
+        "Improves query performance",
+        "Complies with data privacy laws"
+      ],
+      "examples": [
+        "MongoDB TTL indexes",
+        "Temporary verification codes"
+      ]
+    },
+    {
+      "heading": "TTL in Networking",
+      "subtitle": "Stopping infinite packet loops.",
+      "explain": "In network packets, TTL is a hop counter that decreases by one at each router. If it reaches zero, the packet drops, preventing endless routing loops.",
+      "points": [
+        "Prevents network traffic storms",
+        "Limits router hop distances",
+        "Helps trace route paths"
+      ],
+      "examples": [
+        "IP packet headers",
+        "DNS TTL hop limits"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our user profile cache kept returning old addresses weeks after users updated them in the settings panel.",
+    "problem": "Without a TTL, cached data lived forever in Redis, ignoring updates made directly to the primary PostgreSQL database.",
+    "fix": "We added a 10-minute TTL to all user profile cache keys, ensuring stale data automatically expires and fetches fresh records.",
+    "takeaway": "Always set a TTL on cached data to prevent infinite staleness."
+  },
+  "cta": "What is the longest TTL you have ever configured in a production system?",
+  "tags": [
+    "systemdesign",
+    "backend",
+    "architecture"
+  ],
+  "series": "System Design",
+  "part": 52
+}

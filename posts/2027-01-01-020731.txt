@@ -1,0 +1,20 @@
+Time-To-Live Explained
+📚 Part 52 of our System Design series
+
+Learn how Time-To-Live (TTL) automatically manages data expiration in caches, databases, and networks to keep systems clean.
+
+In this post, you'll learn:
+✅ What Is TTL?
+✅ TTL in Caching
+✅ TTL in Databases
+✅ TTL in Networking
+✅ A real-world scenario
+
+What is the longest TTL you have ever configured in a production system?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 53.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #backend #architecture #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
