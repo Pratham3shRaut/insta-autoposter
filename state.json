@@ -1,6 +1,6 @@
 {
   "next_index": 17,
-  "last_published_date": "2027-01-01",
+  "last_published_date": "2027-01-02",
   "history": [
     {
       "date": "2026-10-14",
@@ -676,6 +676,14 @@
       "kind": "carousel",
       "series": "System Design",
       "part": 52
+    },
+    {
+      "date": "2027-01-02",
+      "title": "Idempotency Keys Explained",
+      "media_id": "18104002499558622",
+      "kind": "carousel",
+      "series": "System Design",
+      "part": 53
     }
   ]
 }
