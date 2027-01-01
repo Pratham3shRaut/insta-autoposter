@@ -1,0 +1,20 @@
+Idempotency Keys Explained
+📚 Part 53 of our System Design series
+
+Learn how idempotency keys prevent duplicate payments and operations when network retries happen in distributed systems.
+
+In this post, you'll learn:
+✅ The Retry Problem
+✅ What is a Key?
+✅ Server Storage
+✅ Handling Retries
+✅ A real-world scenario
+
+How do you handle network retries in your current applications?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 54.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #backend #architecture #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode
