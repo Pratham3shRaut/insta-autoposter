@@ -1,6 +1,6 @@
 {
   "next_index": 17,
-  "last_published_date": "2027-01-02",
+  "last_published_date": "2027-01-03",
   "history": [
     {
       "date": "2026-10-14",
@@ -684,6 +684,14 @@
       "kind": "carousel",
       "series": "System Design",
       "part": 53
+    },
+    {
+      "date": "2027-01-03",
+      "title": "Read Replicas Explained Simply",
+      "media_id": "17877413574646818",
+      "kind": "carousel",
+      "series": "System Design",
+      "part": 54
     }
   ]
 }
