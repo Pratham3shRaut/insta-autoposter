@@ -1,0 +1,20 @@
+Read Replicas Explained Simply
+📚 Part 54 of our System Design series
+
+Learn how Read Replicas help scale database read operations by distributing queries across multiple secondary database nodes.
+
+In this post, you'll learn:
+✅ The Read Bottleneck
+✅ What is a Replica?
+✅ Replication Lag
+✅ Routing Traffic
+✅ A real-world scenario
+
+How do you handle replication lag in your applications?
+
+📌 Save this post for later
+
+Follow @pr.devtips so you don't miss Part 55.
+Missed the earlier parts? They're on our profile.
+
+#systemdesign #databases #backend #webdevelopment #webdev #programming #coding #developer #softwareengineering #100daysofcode

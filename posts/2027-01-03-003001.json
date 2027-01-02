@@ -1,0 +1,97 @@
+{
+  "topic": "System Design #54",
+  "title": "Read Replicas Explained Simply",
+  "intro": "Learn how Read Replicas help scale database read operations by distributing queries across multiple secondary database nodes.",
+  "slides": [
+    {
+      "heading": "The Read Bottleneck",
+      "subtitle": "Why single databases struggle with heavy traffic",
+      "explain": "Most web apps perform far more reads than writes. A single primary database eventually hits CPU and I/O limits just serving SELECT queries.",
+      "points": [
+        "Read-to-write ratios are often 90 to 10",
+        "Single database CPU maxes out",
+        "Query latency starts to spike"
+      ],
+      "flow": [
+        "User Request",
+        "Single DB",
+        "High CPU Load"
+      ],
+      "examples": [
+        "Social media feeds",
+        "Product catalogs"
+      ]
+    },
+    {
+      "heading": "What is a Replica?",
+      "subtitle": "Copies of data that share the read load",
+      "explain": "Read replicas are read-only copies of your primary database. They handle incoming read queries, freeing up the primary node to focus entirely on writes.",
+      "points": [
+        "Exact copies of the primary DB",
+        "Accepts only SELECT queries",
+        "Reduces primary node workload"
+      ],
+      "flow": [
+        "Read Query",
+        "Replica DB",
+        "Fast Response"
+      ],
+      "examples": [
+        "Secondary SQL node",
+        "Read-only endpoint"
+      ]
+    },
+    {
+      "heading": "Replication Lag",
+      "subtitle": "The delay in data synchronization",
+      "explain": "Data written to the primary must be copied to replicas asynchronously. This creates a tiny delay where a replica might serve stale data.",
+      "points": [
+        "Asynchronous copying takes time",
+        "Replicas temporarily show old data",
+        "Critical for user-after-write flows"
+      ],
+      "flow": [
+        "Primary Write",
+        "Network Lag",
+        "Replica Update"
+      ],
+      "examples": [
+        "Milliseconds of delay",
+        "Stale profile updates"
+      ]
+    },
+    {
+      "heading": "Routing Traffic",
+      "subtitle": "Directing queries to the right database",
+      "explain": "Application logic or a proxy must route write queries to the primary database and distribute read queries across the available read replicas.",
+      "points": [
+        "Writes always go to primary",
+        "Reads load-balanced across replicas",
+        "App code or proxy handles routing"
+      ],
+      "flow": [
+        "API Request",
+        "Query Router",
+        "Primary or Replica"
+      ],
+      "examples": [
+        "Database proxy",
+        "ORM read-write splitting"
+      ]
+    }
+  ],
+  "scenario": {
+    "situation": "Our e-commerce product catalog page traffic tripled during a flash sale, causing database CPU usage to reach 100%.",
+    "problem": "Every page view executed heavy SELECT queries against our single primary database, locking out vital order placement writes.",
+    "fix": "We spun up three read replicas and configured our backend to route all product browsing queries to the replica pool.",
+    "takeaway": "Offload read queries to replicas to protect write performance."
+  },
+  "cta": "How do you handle replication lag in your applications?",
+  "tags": [
+    "systemdesign",
+    "databases",
+    "backend"
+  ],
+  "series": "System Design",
+  "part": 54
+}
